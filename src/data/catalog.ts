@@ -723,6 +723,8 @@ function normalizeInterface(d: Device, iface: Interface): Interface {
     kind: iface.kind ?? spec?.kind ?? 'ethernet',
     speed: iface.speed ?? spec?.speed ?? 1000,
     mac: iface.mac ?? '',
+    ip: iface.ip?.trim() || undefined,
+    mask: iface.mask?.trim() || undefined,
   }
 }
 
@@ -743,7 +745,15 @@ export function normalizeTopology(t: Topology): Topology {
       nat: { ...defaults.nat, ...config.nat },
       services: fillServices(config.services),
       vlans: config.vlans ?? defaults.vlans,
-      routes: config.routes ?? defaults.routes,
+      routes: (config.routes ?? defaults.routes).map((r) => ({
+        ...r,
+        network: (r.network ?? '').trim(),
+        mask: (r.mask ?? '').trim(),
+        nextHop: r.nextHop?.trim() || undefined,
+        iface: r.iface?.trim() || undefined,
+      })),
+      gateway: config.gateway?.trim() || undefined,
+      dnsServer: config.dnsServer?.trim() || undefined,
       dhcpPools: config.dhcpPools ?? defaults.dhcpPools,
       dhcpExcluded: config.dhcpExcluded ?? defaults.dhcpExcluded,
       acls: config.acls ?? defaults.acls,

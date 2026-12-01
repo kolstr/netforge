@@ -357,6 +357,51 @@ describe('topology import', () => {
     expect((await s.ping('pc1', '192.168.20.10')).ok).toBe(true)
     expect((await s.ping('pc2', '192.168.10.10')).ok).toBe(true)
   })
+
+  it('trims stray whitespace around hand-typed addresses and next hops', async () => {
+    const s = new Simulator()
+    s.dispose()
+    sims.push(s)
+    s.setMode('simulation')
+    s.loadTopology({
+      devices: [
+        device('r1', 'router', 'R1', [
+          iface('GigabitEthernet0/0', { ip: '192.168.10.1 ', mask: ' 255.255.255.0' }),
+          iface('GigabitEthernet0/1', { ip: '10.0.0.1', mask: '255.255.255.252' }),
+        ], { routes: [{ network: '192.168.20.0 ', mask: '255.255.255.0', nextHop: '10.0.0.2 ' }] }),
+        device('r2', 'router', 'R2', [
+          iface('GigabitEthernet0/0', { ip: '192.168.20.1', mask: '255.255.255.0' }),
+          iface('GigabitEthernet0/1', { ip: '10.0.0.2', mask: '255.255.255.252' }),
+        ], { routes: [{ network: '192.168.10.0', mask: '255.255.255.0', nextHop: ' 10.0.0.1' }] }),
+        device('pc1', 'pc', 'PC1', [iface('Ethernet0', { ip: '192.168.10.10', mask: '255.255.255.0' })], { gateway: '192.168.10.1 ' }),
+        device('pc2', 'pc', 'PC2', [iface('Ethernet0', { ip: '192.168.20.10', mask: '255.255.255.0' })], { gateway: '192.168.20.1' }),
+      ],
+      links: [
+        { id: 'l1', type: 'crossover', a: { deviceId: 'pc1', ifaceId: 'Ethernet0' }, b: { deviceId: 'r1', ifaceId: 'GigabitEthernet0/0' } },
+        { id: 'l2', type: 'crossover', a: { deviceId: 'r1', ifaceId: 'GigabitEthernet0/1' }, b: { deviceId: 'r2', ifaceId: 'GigabitEthernet0/1' } },
+        { id: 'l3', type: 'crossover', a: { deviceId: 'pc2', ifaceId: 'Ethernet0' }, b: { deviceId: 'r2', ifaceId: 'GigabitEthernet0/0' } },
+      ],
+      notes: [],
+      shapes: [],
+      scenarios: [],
+    } as unknown as Topology)
+    const r1 = s.listDevices().find((d) => d.id === 'r1')!
+    expect(r1.config.routes[0].nextHop).toBe('10.0.0.2')
+    expect(r1.interfaces.find((i) => i.id === 'GigabitEthernet0/0')!.ip).toBe('192.168.10.1')
+    expect((await s.ping('pc1', '192.168.20.10')).ok).toBe(true)
+    expect((await s.ping('pc2', '192.168.10.10')).ok).toBe(true)
+  })
+
+  it('does not install a static route with an unusable next hop', () => {
+    const { s, r } = lab()
+    r.config.routes = [
+      { network: '192.168.99.0', mask: '255.255.255.0', nextHop: '192.168.1.x' },
+      { network: '192.168.98.0', mask: '255.255.255.0' },
+    ]
+    s.recompute()
+    const installed = s.routesFor(r.id).filter((x) => x.type === 'static')
+    expect(installed).toEqual([])
+  })
 })
 
 const exampleFiles = import.meta.glob('../../doc/examples/*.json', { query: '?raw', import: 'default', eager: true }) as Record<string, string>

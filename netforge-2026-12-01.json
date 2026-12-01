@@ -1,0 +1,2309 @@
+{
+  "format": "netforge",
+  "version": 1,
+  "savedAt": "2026-12-01T09:57:00.427Z",
+  "devices": [
+    {
+      "id": "router-uylx5w8",
+      "kind": "router",
+      "model": "RN-300",
+      "name": "Router0",
+      "x": 280,
+      "y": 300,
+      "power": true,
+      "interfaces": [
+        {
+          "id": "GigabitEthernet0/0",
+          "name": "GigabitEthernet0/0",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C00.000C00",
+          "adminUp": true,
+          "ip": "192.168.10.1",
+          "dhcp": false,
+          "mask": "255.255.255.0"
+        },
+        {
+          "id": "GigabitEthernet0/1",
+          "name": "GigabitEthernet0/1",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C00.000C01",
+          "adminUp": true,
+          "ip": "192.168.20.1",
+          "dhcp": false,
+          "mask": "255.255.255.0"
+        },
+        {
+          "id": "GigabitEthernet0/2",
+          "name": "GigabitEthernet0/2",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C00.000C02",
+          "adminUp": true
+        },
+        {
+          "id": "Console",
+          "name": "Console",
+          "kind": "console",
+          "speed": 0,
+          "mac": "",
+          "adminUp": true
+        }
+      ],
+      "modules": [],
+      "config": {
+        "hostname": "Router0",
+        "ipRouting": true,
+        "vlans": [],
+        "routes": [
+          {
+            "network": "192.168.30.0",
+            "mask": "255.255.255.0",
+            "nextHop": "192.168.20.2"
+          },
+          {
+            "network": "192.168.40.0",
+            "mask": "255.255.255.0",
+            "nextHop": "192.168.20.2"
+          }
+        ],
+        "rip": {
+          "enabled": false,
+          "version": 2,
+          "networks": [],
+          "passive": []
+        },
+        "ospf": {
+          "enabled": false,
+          "processId": 1,
+          "networks": [],
+          "passive": []
+        },
+        "eigrp": {
+          "enabled": false,
+          "as": 1,
+          "networks": [],
+          "passive": []
+        },
+        "dhcpPools": [],
+        "dhcpExcluded": [],
+        "acls": [],
+        "nat": {
+          "static": []
+        },
+        "vtyTransport": "all",
+        "users": [],
+        "sshKeys": false,
+        "services": {
+          "http": {
+            "enabled": true,
+            "files": [
+              {
+                "name": "index.html",
+                "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>NetForge Web Server</title>\n    <style>\n      body {\n        display: grid;\n        place-items: center;\n        height: 100vh;\n        margin: 0;\n        background: #0b1220;\n        color: #e2e8f0;\n        font-family: system-ui, sans-serif;\n      }\n      .card {\n        padding: 40px 48px;\n        border: 1px solid #22324d;\n        border-radius: 16px;\n        background: #111d33;\n        text-align: center;\n        box-shadow: 0 20px 60px #0008;\n      }\n      h1 {\n        margin: 0 0 8px;\n        font-size: 30px;\n        background: linear-gradient(90deg, #22d3ee, #818cf8);\n        -webkit-background-clip: text;\n        color: transparent;\n      }\n      p {\n        max-width: 420px;\n        color: #94a3b8;\n        line-height: 1.6;\n      }\n      .badge {\n        display: inline-block;\n        margin-top: 18px;\n        padding: 6px 12px;\n        border-radius: 99px;\n        background: #22d3ee22;\n        color: #67e8f9;\n        font-size: 12px;\n      }\n    </style>\n  </head>\n  <body>\n    <div class=\"card\">\n      <h1>It works!</h1>\n      <p>This page is served by the NetForge HTTP service. Edit this file in the server's Services → HTTP tab.</p>\n      <div class=\"badge\">NetForge Studio</div>\n    </div>\n  </body>\n</html>"
+              },
+              {
+                "name": "about.html",
+                "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>About</title>\n    <style>\n      body {\n        padding: 40px;\n        background: #0b1220;\n        color: #e2e8f0;\n        font-family: system-ui, sans-serif;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>About this server</h1>\n    <p>Add your own pages from the HTTP service configuration.</p>\n  </body>\n</html>"
+              }
+            ]
+          },
+          "https": {
+            "enabled": false
+          },
+          "dns": {
+            "enabled": true,
+            "records": []
+          },
+          "dhcp": {
+            "enabled": false,
+            "pools": []
+          },
+          "tftp": {
+            "enabled": true,
+            "files": [
+              {
+                "name": "router-config.txt",
+                "content": "! NetForge startup configuration\n!\n"
+              },
+              {
+                "name": "ios-image.bin",
+                "content": "NetForge simulated IOS image"
+              }
+            ]
+          },
+          "email": {
+            "enabled": true,
+            "domain": "mail.local",
+            "accounts": []
+          },
+          "ftp": {
+            "enabled": true,
+            "users": [
+              {
+                "user": "admin",
+                "password": "admin",
+                "permissions": [
+                  "read",
+                  "write",
+                  "delete",
+                  "rename",
+                  "list"
+                ]
+              }
+            ],
+            "files": [
+              {
+                "name": "readme.txt",
+                "content": "Welcome to the NetForge FTP service."
+              }
+            ]
+          },
+          "ntp": {
+            "enabled": true
+          },
+          "syslog": {
+            "enabled": true,
+            "entries": []
+          },
+          "aaa": {
+            "enabled": false,
+            "clients": []
+          }
+        },
+        "firewallRules": []
+      },
+      "startup": "{\"config\":{\"hostname\":\"Router0\",\"ipRouting\":true,\"vlans\":[],\"routes\":[],\"rip\":{\"enabled\":false,\"version\":2,\"networks\":[],\"passive\":[]},\"ospf\":{\"enabled\":false,\"processId\":1,\"networks\":[],\"passive\":[]},\"eigrp\":{\"enabled\":false,\"as\":1,\"networks\":[],\"passive\":[]},\"dhcpPools\":[],\"dhcpExcluded\":[],\"acls\":[],\"nat\":{\"static\":[]},\"vtyTransport\":\"all\",\"users\":[],\"sshKeys\":false,\"services\":{\"http\":{\"enabled\":true,\"files\":[{\"name\":\"index.html\",\"content\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\" />\\n    <title>NetForge Web Server</title>\\n    <style>\\n      body {\\n        display: grid;\\n        place-items: center;\\n        height: 100vh;\\n        margin: 0;\\n        background: #0b1220;\\n        color: #e2e8f0;\\n        font-family: system-ui, sans-serif;\\n      }\\n      .card {\\n        padding: 40px 48px;\\n        border: 1px solid #22324d;\\n        border-radius: 16px;\\n        background: #111d33;\\n        text-align: center;\\n        box-shadow: 0 20px 60px #0008;\\n      }\\n      h1 {\\n        margin: 0 0 8px;\\n        font-size: 30px;\\n        background: linear-gradient(90deg, #22d3ee, #818cf8);\\n        -webkit-background-clip: text;\\n        color: transparent;\\n      }\\n      p {\\n        max-width: 420px;\\n        color: #94a3b8;\\n        line-height: 1.6;\\n      }\\n      .badge {\\n        display: inline-block;\\n        margin-top: 18px;\\n        padding: 6px 12px;\\n        border-radius: 99px;\\n        background: #22d3ee22;\\n        color: #67e8f9;\\n        font-size: 12px;\\n      }\\n    </style>\\n  </head>\\n  <body>\\n    <div class=\\\"card\\\">\\n      <h1>It works!</h1>\\n      <p>This page is served by the NetForge HTTP service. Edit this file in the server's Services → HTTP tab.</p>\\n      <div class=\\\"badge\\\">NetForge Studio</div>\\n    </div>\\n  </body>\\n</html>\"},{\"name\":\"about.html\",\"content\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\" />\\n    <title>About</title>\\n    <style>\\n      body {\\n        padding: 40px;\\n        background: #0b1220;\\n        color: #e2e8f0;\\n        font-family: system-ui, sans-serif;\\n      }\\n    </style>\\n  </head>\\n  <body>\\n    <h1>About this server</h1>\\n    <p>Add your own pages from the HTTP service configuration.</p>\\n  </body>\\n</html>\"}]},\"https\":{\"enabled\":false},\"dns\":{\"enabled\":true,\"records\":[]},\"dhcp\":{\"enabled\":false,\"pools\":[]},\"tftp\":{\"enabled\":true,\"files\":[{\"name\":\"router-config.txt\",\"content\":\"! NetForge startup configuration\\n!\\n\"},{\"name\":\"ios-image.bin\",\"content\":\"NetForge simulated IOS image\"}]},\"email\":{\"enabled\":true,\"domain\":\"mail.local\",\"accounts\":[]},\"ftp\":{\"enabled\":true,\"users\":[{\"user\":\"admin\",\"password\":\"admin\",\"permissions\":[\"read\",\"write\",\"delete\",\"rename\",\"list\"]}],\"files\":[{\"name\":\"readme.txt\",\"content\":\"Welcome to the NetForge FTP service.\"}]},\"ntp\":{\"enabled\":true},\"syslog\":{\"enabled\":true,\"entries\":[]},\"aaa\":{\"enabled\":false,\"clients\":[]}},\"firewallRules\":[]},\"interfaces\":[{\"name\":\"GigabitEthernet0/0\",\"adminUp\":true},{\"name\":\"GigabitEthernet0/1\",\"adminUp\":true},{\"name\":\"GigabitEthernet0/2\",\"adminUp\":true},{\"name\":\"Console\",\"adminUp\":true}]}"
+    },
+    {
+      "id": "router-qqeie6t",
+      "kind": "router",
+      "model": "RN-300",
+      "name": "Router2",
+      "x": 760,
+      "y": 500,
+      "power": true,
+      "interfaces": [
+        {
+          "id": "GigabitEthernet0/0",
+          "name": "GigabitEthernet0/0",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C41.48F327",
+          "adminUp": true,
+          "ip": "192.168.30.2",
+          "dhcp": false,
+          "mask": "255.255.255.0"
+        },
+        {
+          "id": "GigabitEthernet0/1",
+          "name": "GigabitEthernet0/1",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C41.48F328",
+          "adminUp": true,
+          "ip": "192.168.40.1",
+          "dhcp": false,
+          "mask": "255.255.255.0"
+        },
+        {
+          "id": "GigabitEthernet0/2",
+          "name": "GigabitEthernet0/2",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C41.48F329",
+          "adminUp": true
+        },
+        {
+          "id": "Console",
+          "name": "Console",
+          "kind": "console",
+          "speed": 0,
+          "mac": "",
+          "adminUp": true
+        }
+      ],
+      "modules": [],
+      "config": {
+        "hostname": "Router2",
+        "ipRouting": true,
+        "vlans": [],
+        "routes": [
+          {
+            "network": "192.168.10.0",
+            "mask": "255.255.255.0",
+            "nextHop": "192.168.30.1 "
+          },
+          {
+            "network": "192.168.20.0",
+            "mask": "255.255.255.0",
+            "nextHop": "192.168.30.1"
+          }
+        ],
+        "rip": {
+          "enabled": false,
+          "version": 2,
+          "networks": [],
+          "passive": []
+        },
+        "ospf": {
+          "enabled": false,
+          "processId": 1,
+          "networks": [],
+          "passive": []
+        },
+        "eigrp": {
+          "enabled": false,
+          "as": 1,
+          "networks": [],
+          "passive": []
+        },
+        "dhcpPools": [],
+        "dhcpExcluded": [],
+        "acls": [],
+        "nat": {
+          "static": []
+        },
+        "vtyTransport": "all",
+        "users": [],
+        "sshKeys": false,
+        "services": {
+          "http": {
+            "enabled": true,
+            "files": [
+              {
+                "name": "index.html",
+                "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>NetForge Web Server</title>\n    <style>\n      body {\n        display: grid;\n        place-items: center;\n        height: 100vh;\n        margin: 0;\n        background: #0b1220;\n        color: #e2e8f0;\n        font-family: system-ui, sans-serif;\n      }\n      .card {\n        padding: 40px 48px;\n        border: 1px solid #22324d;\n        border-radius: 16px;\n        background: #111d33;\n        text-align: center;\n        box-shadow: 0 20px 60px #0008;\n      }\n      h1 {\n        margin: 0 0 8px;\n        font-size: 30px;\n        background: linear-gradient(90deg, #22d3ee, #818cf8);\n        -webkit-background-clip: text;\n        color: transparent;\n      }\n      p {\n        max-width: 420px;\n        color: #94a3b8;\n        line-height: 1.6;\n      }\n      .badge {\n        display: inline-block;\n        margin-top: 18px;\n        padding: 6px 12px;\n        border-radius: 99px;\n        background: #22d3ee22;\n        color: #67e8f9;\n        font-size: 12px;\n      }\n    </style>\n  </head>\n  <body>\n    <div class=\"card\">\n      <h1>It works!</h1>\n      <p>This page is served by the NetForge HTTP service. Edit this file in the server's Services → HTTP tab.</p>\n      <div class=\"badge\">NetForge Studio</div>\n    </div>\n  </body>\n</html>"
+              },
+              {
+                "name": "about.html",
+                "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>About</title>\n    <style>\n      body {\n        padding: 40px;\n        background: #0b1220;\n        color: #e2e8f0;\n        font-family: system-ui, sans-serif;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>About this server</h1>\n    <p>Add your own pages from the HTTP service configuration.</p>\n  </body>\n</html>"
+              }
+            ]
+          },
+          "https": {
+            "enabled": false
+          },
+          "dns": {
+            "enabled": true,
+            "records": []
+          },
+          "dhcp": {
+            "enabled": false,
+            "pools": []
+          },
+          "tftp": {
+            "enabled": true,
+            "files": [
+              {
+                "name": "router-config.txt",
+                "content": "! NetForge startup configuration\n!\n"
+              },
+              {
+                "name": "ios-image.bin",
+                "content": "NetForge simulated IOS image"
+              }
+            ]
+          },
+          "email": {
+            "enabled": true,
+            "domain": "mail.local",
+            "accounts": []
+          },
+          "ftp": {
+            "enabled": true,
+            "users": [
+              {
+                "user": "admin",
+                "password": "admin",
+                "permissions": [
+                  "read",
+                  "write",
+                  "delete",
+                  "rename",
+                  "list"
+                ]
+              }
+            ],
+            "files": [
+              {
+                "name": "readme.txt",
+                "content": "Welcome to the NetForge FTP service."
+              }
+            ]
+          },
+          "ntp": {
+            "enabled": true
+          },
+          "syslog": {
+            "enabled": true,
+            "entries": []
+          },
+          "aaa": {
+            "enabled": false,
+            "clients": []
+          }
+        },
+        "firewallRules": []
+      },
+      "startup": "{\"config\":{\"hostname\":\"Router2\",\"ipRouting\":true,\"vlans\":[],\"routes\":[],\"rip\":{\"enabled\":false,\"version\":2,\"networks\":[],\"passive\":[]},\"ospf\":{\"enabled\":false,\"processId\":1,\"networks\":[],\"passive\":[]},\"eigrp\":{\"enabled\":false,\"as\":1,\"networks\":[],\"passive\":[]},\"dhcpPools\":[],\"dhcpExcluded\":[],\"acls\":[],\"nat\":{\"static\":[]},\"vtyTransport\":\"all\",\"users\":[],\"sshKeys\":false,\"services\":{\"http\":{\"enabled\":true,\"files\":[{\"name\":\"index.html\",\"content\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\" />\\n    <title>NetForge Web Server</title>\\n    <style>\\n      body {\\n        display: grid;\\n        place-items: center;\\n        height: 100vh;\\n        margin: 0;\\n        background: #0b1220;\\n        color: #e2e8f0;\\n        font-family: system-ui, sans-serif;\\n      }\\n      .card {\\n        padding: 40px 48px;\\n        border: 1px solid #22324d;\\n        border-radius: 16px;\\n        background: #111d33;\\n        text-align: center;\\n        box-shadow: 0 20px 60px #0008;\\n      }\\n      h1 {\\n        margin: 0 0 8px;\\n        font-size: 30px;\\n        background: linear-gradient(90deg, #22d3ee, #818cf8);\\n        -webkit-background-clip: text;\\n        color: transparent;\\n      }\\n      p {\\n        max-width: 420px;\\n        color: #94a3b8;\\n        line-height: 1.6;\\n      }\\n      .badge {\\n        display: inline-block;\\n        margin-top: 18px;\\n        padding: 6px 12px;\\n        border-radius: 99px;\\n        background: #22d3ee22;\\n        color: #67e8f9;\\n        font-size: 12px;\\n      }\\n    </style>\\n  </head>\\n  <body>\\n    <div class=\\\"card\\\">\\n      <h1>It works!</h1>\\n      <p>This page is served by the NetForge HTTP service. Edit this file in the server's Services → HTTP tab.</p>\\n      <div class=\\\"badge\\\">NetForge Studio</div>\\n    </div>\\n  </body>\\n</html>\"},{\"name\":\"about.html\",\"content\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\" />\\n    <title>About</title>\\n    <style>\\n      body {\\n        padding: 40px;\\n        background: #0b1220;\\n        color: #e2e8f0;\\n        font-family: system-ui, sans-serif;\\n      }\\n    </style>\\n  </head>\\n  <body>\\n    <h1>About this server</h1>\\n    <p>Add your own pages from the HTTP service configuration.</p>\\n  </body>\\n</html>\"}]},\"https\":{\"enabled\":false},\"dns\":{\"enabled\":true,\"records\":[]},\"dhcp\":{\"enabled\":false,\"pools\":[]},\"tftp\":{\"enabled\":true,\"files\":[{\"name\":\"router-config.txt\",\"content\":\"! NetForge startup configuration\\n!\\n\"},{\"name\":\"ios-image.bin\",\"content\":\"NetForge simulated IOS image\"}]},\"email\":{\"enabled\":true,\"domain\":\"mail.local\",\"accounts\":[]},\"ftp\":{\"enabled\":true,\"users\":[{\"user\":\"admin\",\"password\":\"admin\",\"permissions\":[\"read\",\"write\",\"delete\",\"rename\",\"list\"]}],\"files\":[{\"name\":\"readme.txt\",\"content\":\"Welcome to the NetForge FTP service.\"}]},\"ntp\":{\"enabled\":true},\"syslog\":{\"enabled\":true,\"entries\":[]},\"aaa\":{\"enabled\":false,\"clients\":[]}},\"firewallRules\":[]},\"interfaces\":[{\"name\":\"GigabitEthernet0/0\",\"adminUp\":true},{\"name\":\"GigabitEthernet0/1\",\"adminUp\":true},{\"name\":\"GigabitEthernet0/2\",\"adminUp\":true},{\"name\":\"Console\",\"adminUp\":true}]}"
+    },
+    {
+      "id": "pc-igr2xbm",
+      "kind": "pc",
+      "model": "Workstation",
+      "name": "PC0",
+      "x": 280,
+      "y": 100,
+      "power": true,
+      "interfaces": [
+        {
+          "id": "Ethernet0",
+          "name": "Ethernet0",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C00.000C03",
+          "adminUp": true,
+          "ip": "192.168.10.70",
+          "mask": "255.255.255.0",
+          "dhcp": false
+        },
+        {
+          "id": "Console",
+          "name": "Console",
+          "kind": "console",
+          "speed": 0,
+          "mac": "",
+          "adminUp": true
+        }
+      ],
+      "modules": [],
+      "config": {
+        "hostname": "PC0",
+        "ipRouting": false,
+        "vlans": [],
+        "routes": [],
+        "rip": {
+          "enabled": false,
+          "version": 2,
+          "networks": [],
+          "passive": []
+        },
+        "ospf": {
+          "enabled": false,
+          "processId": 1,
+          "networks": [],
+          "passive": []
+        },
+        "eigrp": {
+          "enabled": false,
+          "as": 1,
+          "networks": [],
+          "passive": []
+        },
+        "dhcpPools": [],
+        "dhcpExcluded": [],
+        "acls": [],
+        "nat": {
+          "static": []
+        },
+        "vtyTransport": "all",
+        "users": [],
+        "sshKeys": false,
+        "services": {
+          "http": {
+            "enabled": true,
+            "files": [
+              {
+                "name": "index.html",
+                "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>NetForge Web Server</title>\n    <style>\n      body {\n        display: grid;\n        place-items: center;\n        height: 100vh;\n        margin: 0;\n        background: #0b1220;\n        color: #e2e8f0;\n        font-family: system-ui, sans-serif;\n      }\n      .card {\n        padding: 40px 48px;\n        border: 1px solid #22324d;\n        border-radius: 16px;\n        background: #111d33;\n        text-align: center;\n        box-shadow: 0 20px 60px #0008;\n      }\n      h1 {\n        margin: 0 0 8px;\n        font-size: 30px;\n        background: linear-gradient(90deg, #22d3ee, #818cf8);\n        -webkit-background-clip: text;\n        color: transparent;\n      }\n      p {\n        max-width: 420px;\n        color: #94a3b8;\n        line-height: 1.6;\n      }\n      .badge {\n        display: inline-block;\n        margin-top: 18px;\n        padding: 6px 12px;\n        border-radius: 99px;\n        background: #22d3ee22;\n        color: #67e8f9;\n        font-size: 12px;\n      }\n    </style>\n  </head>\n  <body>\n    <div class=\"card\">\n      <h1>It works!</h1>\n      <p>This page is served by the NetForge HTTP service. Edit this file in the server's Services → HTTP tab.</p>\n      <div class=\"badge\">NetForge Studio</div>\n    </div>\n  </body>\n</html>"
+              },
+              {
+                "name": "about.html",
+                "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>About</title>\n    <style>\n      body {\n        padding: 40px;\n        background: #0b1220;\n        color: #e2e8f0;\n        font-family: system-ui, sans-serif;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>About this server</h1>\n    <p>Add your own pages from the HTTP service configuration.</p>\n  </body>\n</html>"
+              }
+            ]
+          },
+          "https": {
+            "enabled": false
+          },
+          "dns": {
+            "enabled": true,
+            "records": []
+          },
+          "dhcp": {
+            "enabled": false,
+            "pools": []
+          },
+          "tftp": {
+            "enabled": true,
+            "files": [
+              {
+                "name": "router-config.txt",
+                "content": "! NetForge startup configuration\n!\n"
+              },
+              {
+                "name": "ios-image.bin",
+                "content": "NetForge simulated IOS image"
+              }
+            ]
+          },
+          "email": {
+            "enabled": true,
+            "domain": "mail.local",
+            "accounts": []
+          },
+          "ftp": {
+            "enabled": true,
+            "users": [
+              {
+                "user": "admin",
+                "password": "admin",
+                "permissions": [
+                  "read",
+                  "write",
+                  "delete",
+                  "rename",
+                  "list"
+                ]
+              }
+            ],
+            "files": [
+              {
+                "name": "readme.txt",
+                "content": "Welcome to the NetForge FTP service."
+              }
+            ]
+          },
+          "ntp": {
+            "enabled": true
+          },
+          "syslog": {
+            "enabled": true,
+            "entries": []
+          },
+          "aaa": {
+            "enabled": false,
+            "clients": []
+          }
+        },
+        "firewallRules": [],
+        "gateway": "192.168.10.1"
+      },
+      "startup": "{\"config\":{\"hostname\":\"PC0\",\"ipRouting\":false,\"vlans\":[],\"routes\":[],\"rip\":{\"enabled\":false,\"version\":2,\"networks\":[],\"passive\":[]},\"ospf\":{\"enabled\":false,\"processId\":1,\"networks\":[],\"passive\":[]},\"eigrp\":{\"enabled\":false,\"as\":1,\"networks\":[],\"passive\":[]},\"dhcpPools\":[],\"dhcpExcluded\":[],\"acls\":[],\"nat\":{\"static\":[]},\"vtyTransport\":\"all\",\"users\":[],\"sshKeys\":false,\"services\":{\"http\":{\"enabled\":true,\"files\":[{\"name\":\"index.html\",\"content\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\" />\\n    <title>NetForge Web Server</title>\\n    <style>\\n      body {\\n        display: grid;\\n        place-items: center;\\n        height: 100vh;\\n        margin: 0;\\n        background: #0b1220;\\n        color: #e2e8f0;\\n        font-family: system-ui, sans-serif;\\n      }\\n      .card {\\n        padding: 40px 48px;\\n        border: 1px solid #22324d;\\n        border-radius: 16px;\\n        background: #111d33;\\n        text-align: center;\\n        box-shadow: 0 20px 60px #0008;\\n      }\\n      h1 {\\n        margin: 0 0 8px;\\n        font-size: 30px;\\n        background: linear-gradient(90deg, #22d3ee, #818cf8);\\n        -webkit-background-clip: text;\\n        color: transparent;\\n      }\\n      p {\\n        max-width: 420px;\\n        color: #94a3b8;\\n        line-height: 1.6;\\n      }\\n      .badge {\\n        display: inline-block;\\n        margin-top: 18px;\\n        padding: 6px 12px;\\n        border-radius: 99px;\\n        background: #22d3ee22;\\n        color: #67e8f9;\\n        font-size: 12px;\\n      }\\n    </style>\\n  </head>\\n  <body>\\n    <div class=\\\"card\\\">\\n      <h1>It works!</h1>\\n      <p>This page is served by the NetForge HTTP service. Edit this file in the server's Services → HTTP tab.</p>\\n      <div class=\\\"badge\\\">NetForge Studio</div>\\n    </div>\\n  </body>\\n</html>\"},{\"name\":\"about.html\",\"content\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\" />\\n    <title>About</title>\\n    <style>\\n      body {\\n        padding: 40px;\\n        background: #0b1220;\\n        color: #e2e8f0;\\n        font-family: system-ui, sans-serif;\\n      }\\n    </style>\\n  </head>\\n  <body>\\n    <h1>About this server</h1>\\n    <p>Add your own pages from the HTTP service configuration.</p>\\n  </body>\\n</html>\"}]},\"https\":{\"enabled\":false},\"dns\":{\"enabled\":true,\"records\":[]},\"dhcp\":{\"enabled\":false,\"pools\":[]},\"tftp\":{\"enabled\":true,\"files\":[{\"name\":\"router-config.txt\",\"content\":\"! NetForge startup configuration\\n!\\n\"},{\"name\":\"ios-image.bin\",\"content\":\"NetForge simulated IOS image\"}]},\"email\":{\"enabled\":true,\"domain\":\"mail.local\",\"accounts\":[]},\"ftp\":{\"enabled\":true,\"users\":[{\"user\":\"admin\",\"password\":\"admin\",\"permissions\":[\"read\",\"write\",\"delete\",\"rename\",\"list\"]}],\"files\":[{\"name\":\"readme.txt\",\"content\":\"Welcome to the NetForge FTP service.\"}]},\"ntp\":{\"enabled\":true},\"syslog\":{\"enabled\":true,\"entries\":[]},\"aaa\":{\"enabled\":false,\"clients\":[]}},\"firewallRules\":[]},\"interfaces\":[{\"name\":\"Ethernet0\",\"adminUp\":true},{\"name\":\"Console\",\"adminUp\":true}]}"
+    },
+    {
+      "id": "pc-y97qbt8",
+      "kind": "pc",
+      "model": "Workstation",
+      "name": "PC1",
+      "x": 1240,
+      "y": 520,
+      "power": true,
+      "interfaces": [
+        {
+          "id": "Ethernet0",
+          "name": "Ethernet0",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C00.000C04",
+          "adminUp": true,
+          "ip": "192.168.40.100",
+          "mask": "255.255.255.0"
+        },
+        {
+          "id": "Console",
+          "name": "Console",
+          "kind": "console",
+          "speed": 0,
+          "mac": "",
+          "adminUp": true
+        }
+      ],
+      "modules": [],
+      "config": {
+        "hostname": "PC1",
+        "ipRouting": false,
+        "vlans": [],
+        "routes": [],
+        "rip": {
+          "enabled": false,
+          "version": 2,
+          "networks": [],
+          "passive": []
+        },
+        "ospf": {
+          "enabled": false,
+          "processId": 1,
+          "networks": [],
+          "passive": []
+        },
+        "eigrp": {
+          "enabled": false,
+          "as": 1,
+          "networks": [],
+          "passive": []
+        },
+        "dhcpPools": [],
+        "dhcpExcluded": [],
+        "acls": [],
+        "nat": {
+          "static": []
+        },
+        "vtyTransport": "all",
+        "users": [],
+        "sshKeys": false,
+        "services": {
+          "http": {
+            "enabled": true,
+            "files": [
+              {
+                "name": "index.html",
+                "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>NetForge Web Server</title>\n    <style>\n      body {\n        display: grid;\n        place-items: center;\n        height: 100vh;\n        margin: 0;\n        background: #0b1220;\n        color: #e2e8f0;\n        font-family: system-ui, sans-serif;\n      }\n      .card {\n        padding: 40px 48px;\n        border: 1px solid #22324d;\n        border-radius: 16px;\n        background: #111d33;\n        text-align: center;\n        box-shadow: 0 20px 60px #0008;\n      }\n      h1 {\n        margin: 0 0 8px;\n        font-size: 30px;\n        background: linear-gradient(90deg, #22d3ee, #818cf8);\n        -webkit-background-clip: text;\n        color: transparent;\n      }\n      p {\n        max-width: 420px;\n        color: #94a3b8;\n        line-height: 1.6;\n      }\n      .badge {\n        display: inline-block;\n        margin-top: 18px;\n        padding: 6px 12px;\n        border-radius: 99px;\n        background: #22d3ee22;\n        color: #67e8f9;\n        font-size: 12px;\n      }\n    </style>\n  </head>\n  <body>\n    <div class=\"card\">\n      <h1>It works!</h1>\n      <p>This page is served by the NetForge HTTP service. Edit this file in the server's Services → HTTP tab.</p>\n      <div class=\"badge\">NetForge Studio</div>\n    </div>\n  </body>\n</html>"
+              },
+              {
+                "name": "about.html",
+                "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>About</title>\n    <style>\n      body {\n        padding: 40px;\n        background: #0b1220;\n        color: #e2e8f0;\n        font-family: system-ui, sans-serif;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>About this server</h1>\n    <p>Add your own pages from the HTTP service configuration.</p>\n  </body>\n</html>"
+              }
+            ]
+          },
+          "https": {
+            "enabled": false
+          },
+          "dns": {
+            "enabled": true,
+            "records": []
+          },
+          "dhcp": {
+            "enabled": false,
+            "pools": []
+          },
+          "tftp": {
+            "enabled": true,
+            "files": [
+              {
+                "name": "router-config.txt",
+                "content": "! NetForge startup configuration\n!\n"
+              },
+              {
+                "name": "ios-image.bin",
+                "content": "NetForge simulated IOS image"
+              }
+            ]
+          },
+          "email": {
+            "enabled": true,
+            "domain": "mail.local",
+            "accounts": []
+          },
+          "ftp": {
+            "enabled": true,
+            "users": [
+              {
+                "user": "admin",
+                "password": "admin",
+                "permissions": [
+                  "read",
+                  "write",
+                  "delete",
+                  "rename",
+                  "list"
+                ]
+              }
+            ],
+            "files": [
+              {
+                "name": "readme.txt",
+                "content": "Welcome to the NetForge FTP service."
+              }
+            ]
+          },
+          "ntp": {
+            "enabled": true
+          },
+          "syslog": {
+            "enabled": true,
+            "entries": []
+          },
+          "aaa": {
+            "enabled": false,
+            "clients": []
+          }
+        },
+        "firewallRules": [],
+        "gateway": "192.168.40.1"
+      },
+      "startup": "{\"config\":{\"hostname\":\"PC1\",\"ipRouting\":false,\"vlans\":[],\"routes\":[],\"rip\":{\"enabled\":false,\"version\":2,\"networks\":[],\"passive\":[]},\"ospf\":{\"enabled\":false,\"processId\":1,\"networks\":[],\"passive\":[]},\"eigrp\":{\"enabled\":false,\"as\":1,\"networks\":[],\"passive\":[]},\"dhcpPools\":[],\"dhcpExcluded\":[],\"acls\":[],\"nat\":{\"static\":[]},\"vtyTransport\":\"all\",\"users\":[],\"sshKeys\":false,\"services\":{\"http\":{\"enabled\":true,\"files\":[{\"name\":\"index.html\",\"content\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\" />\\n    <title>NetForge Web Server</title>\\n    <style>\\n      body {\\n        display: grid;\\n        place-items: center;\\n        height: 100vh;\\n        margin: 0;\\n        background: #0b1220;\\n        color: #e2e8f0;\\n        font-family: system-ui, sans-serif;\\n      }\\n      .card {\\n        padding: 40px 48px;\\n        border: 1px solid #22324d;\\n        border-radius: 16px;\\n        background: #111d33;\\n        text-align: center;\\n        box-shadow: 0 20px 60px #0008;\\n      }\\n      h1 {\\n        margin: 0 0 8px;\\n        font-size: 30px;\\n        background: linear-gradient(90deg, #22d3ee, #818cf8);\\n        -webkit-background-clip: text;\\n        color: transparent;\\n      }\\n      p {\\n        max-width: 420px;\\n        color: #94a3b8;\\n        line-height: 1.6;\\n      }\\n      .badge {\\n        display: inline-block;\\n        margin-top: 18px;\\n        padding: 6px 12px;\\n        border-radius: 99px;\\n        background: #22d3ee22;\\n        color: #67e8f9;\\n        font-size: 12px;\\n      }\\n    </style>\\n  </head>\\n  <body>\\n    <div class=\\\"card\\\">\\n      <h1>It works!</h1>\\n      <p>This page is served by the NetForge HTTP service. Edit this file in the server's Services → HTTP tab.</p>\\n      <div class=\\\"badge\\\">NetForge Studio</div>\\n    </div>\\n  </body>\\n</html>\"},{\"name\":\"about.html\",\"content\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\" />\\n    <title>About</title>\\n    <style>\\n      body {\\n        padding: 40px;\\n        background: #0b1220;\\n        color: #e2e8f0;\\n        font-family: system-ui, sans-serif;\\n      }\\n    </style>\\n  </head>\\n  <body>\\n    <h1>About this server</h1>\\n    <p>Add your own pages from the HTTP service configuration.</p>\\n  </body>\\n</html>\"}]},\"https\":{\"enabled\":false},\"dns\":{\"enabled\":true,\"records\":[]},\"dhcp\":{\"enabled\":false,\"pools\":[]},\"tftp\":{\"enabled\":true,\"files\":[{\"name\":\"router-config.txt\",\"content\":\"! NetForge startup configuration\\n!\\n\"},{\"name\":\"ios-image.bin\",\"content\":\"NetForge simulated IOS image\"}]},\"email\":{\"enabled\":true,\"domain\":\"mail.local\",\"accounts\":[]},\"ftp\":{\"enabled\":true,\"users\":[{\"user\":\"admin\",\"password\":\"admin\",\"permissions\":[\"read\",\"write\",\"delete\",\"rename\",\"list\"]}],\"files\":[{\"name\":\"readme.txt\",\"content\":\"Welcome to the NetForge FTP service.\"}]},\"ntp\":{\"enabled\":true},\"syslog\":{\"enabled\":true,\"entries\":[]},\"aaa\":{\"enabled\":false,\"clients\":[]}},\"firewallRules\":[]},\"interfaces\":[{\"name\":\"Ethernet0\",\"adminUp\":true},{\"name\":\"Console\",\"adminUp\":true}]}"
+    },
+    {
+      "id": "switch-xf8oqgl",
+      "kind": "switch",
+      "model": "SW-24",
+      "name": "Switch0",
+      "x": 280,
+      "y": 200,
+      "power": true,
+      "interfaces": [
+        {
+          "id": "FastEthernet0/1",
+          "name": "FastEthernet0/1",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C05",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/2",
+          "name": "FastEthernet0/2",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C06",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/3",
+          "name": "FastEthernet0/3",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C07",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/4",
+          "name": "FastEthernet0/4",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C08",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/5",
+          "name": "FastEthernet0/5",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C09",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/6",
+          "name": "FastEthernet0/6",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C0A",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/7",
+          "name": "FastEthernet0/7",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C0B",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/8",
+          "name": "FastEthernet0/8",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C0C",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/9",
+          "name": "FastEthernet0/9",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C0D",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/10",
+          "name": "FastEthernet0/10",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C0E",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/11",
+          "name": "FastEthernet0/11",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C0F",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/12",
+          "name": "FastEthernet0/12",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C10",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/13",
+          "name": "FastEthernet0/13",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C11",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/14",
+          "name": "FastEthernet0/14",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C12",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/15",
+          "name": "FastEthernet0/15",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C13",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/16",
+          "name": "FastEthernet0/16",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C14",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/17",
+          "name": "FastEthernet0/17",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C15",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/18",
+          "name": "FastEthernet0/18",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C16",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/19",
+          "name": "FastEthernet0/19",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C17",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/20",
+          "name": "FastEthernet0/20",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C18",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/21",
+          "name": "FastEthernet0/21",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C19",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/22",
+          "name": "FastEthernet0/22",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C1A",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/23",
+          "name": "FastEthernet0/23",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C1B",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/24",
+          "name": "FastEthernet0/24",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C00.000C1C",
+          "adminUp": true
+        },
+        {
+          "id": "GigabitEthernet0/1",
+          "name": "GigabitEthernet0/1",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C00.000C1D",
+          "adminUp": true
+        },
+        {
+          "id": "GigabitEthernet0/2",
+          "name": "GigabitEthernet0/2",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C00.000C1E",
+          "adminUp": true
+        },
+        {
+          "id": "Console",
+          "name": "Console",
+          "kind": "console",
+          "speed": 0,
+          "mac": "",
+          "adminUp": true
+        }
+      ],
+      "modules": [],
+      "config": {
+        "hostname": "Switch0",
+        "ipRouting": false,
+        "vlans": [
+          {
+            "id": 1,
+            "name": "default"
+          }
+        ],
+        "routes": [],
+        "rip": {
+          "enabled": false,
+          "version": 2,
+          "networks": [],
+          "passive": []
+        },
+        "ospf": {
+          "enabled": false,
+          "processId": 1,
+          "networks": [],
+          "passive": []
+        },
+        "eigrp": {
+          "enabled": false,
+          "as": 1,
+          "networks": [],
+          "passive": []
+        },
+        "dhcpPools": [],
+        "dhcpExcluded": [],
+        "acls": [],
+        "nat": {
+          "static": []
+        },
+        "vtyTransport": "all",
+        "users": [],
+        "sshKeys": false,
+        "services": {
+          "http": {
+            "enabled": true,
+            "files": [
+              {
+                "name": "index.html",
+                "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>NetForge Web Server</title>\n    <style>\n      body {\n        display: grid;\n        place-items: center;\n        height: 100vh;\n        margin: 0;\n        background: #0b1220;\n        color: #e2e8f0;\n        font-family: system-ui, sans-serif;\n      }\n      .card {\n        padding: 40px 48px;\n        border: 1px solid #22324d;\n        border-radius: 16px;\n        background: #111d33;\n        text-align: center;\n        box-shadow: 0 20px 60px #0008;\n      }\n      h1 {\n        margin: 0 0 8px;\n        font-size: 30px;\n        background: linear-gradient(90deg, #22d3ee, #818cf8);\n        -webkit-background-clip: text;\n        color: transparent;\n      }\n      p {\n        max-width: 420px;\n        color: #94a3b8;\n        line-height: 1.6;\n      }\n      .badge {\n        display: inline-block;\n        margin-top: 18px;\n        padding: 6px 12px;\n        border-radius: 99px;\n        background: #22d3ee22;\n        color: #67e8f9;\n        font-size: 12px;\n      }\n    </style>\n  </head>\n  <body>\n    <div class=\"card\">\n      <h1>It works!</h1>\n      <p>This page is served by the NetForge HTTP service. Edit this file in the server's Services → HTTP tab.</p>\n      <div class=\"badge\">NetForge Studio</div>\n    </div>\n  </body>\n</html>"
+              },
+              {
+                "name": "about.html",
+                "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>About</title>\n    <style>\n      body {\n        padding: 40px;\n        background: #0b1220;\n        color: #e2e8f0;\n        font-family: system-ui, sans-serif;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>About this server</h1>\n    <p>Add your own pages from the HTTP service configuration.</p>\n  </body>\n</html>"
+              }
+            ]
+          },
+          "https": {
+            "enabled": false
+          },
+          "dns": {
+            "enabled": true,
+            "records": []
+          },
+          "dhcp": {
+            "enabled": false,
+            "pools": []
+          },
+          "tftp": {
+            "enabled": true,
+            "files": [
+              {
+                "name": "router-config.txt",
+                "content": "! NetForge startup configuration\n!\n"
+              },
+              {
+                "name": "ios-image.bin",
+                "content": "NetForge simulated IOS image"
+              }
+            ]
+          },
+          "email": {
+            "enabled": true,
+            "domain": "mail.local",
+            "accounts": []
+          },
+          "ftp": {
+            "enabled": true,
+            "users": [
+              {
+                "user": "admin",
+                "password": "admin",
+                "permissions": [
+                  "read",
+                  "write",
+                  "delete",
+                  "rename",
+                  "list"
+                ]
+              }
+            ],
+            "files": [
+              {
+                "name": "readme.txt",
+                "content": "Welcome to the NetForge FTP service."
+              }
+            ]
+          },
+          "ntp": {
+            "enabled": true
+          },
+          "syslog": {
+            "enabled": true,
+            "entries": []
+          },
+          "aaa": {
+            "enabled": false,
+            "clients": []
+          }
+        },
+        "firewallRules": []
+      },
+      "startup": "{\"config\":{\"hostname\":\"Switch0\",\"ipRouting\":false,\"vlans\":[{\"id\":1,\"name\":\"default\"}],\"routes\":[],\"rip\":{\"enabled\":false,\"version\":2,\"networks\":[],\"passive\":[]},\"ospf\":{\"enabled\":false,\"processId\":1,\"networks\":[],\"passive\":[]},\"eigrp\":{\"enabled\":false,\"as\":1,\"networks\":[],\"passive\":[]},\"dhcpPools\":[],\"dhcpExcluded\":[],\"acls\":[],\"nat\":{\"static\":[]},\"vtyTransport\":\"all\",\"users\":[],\"sshKeys\":false,\"services\":{\"http\":{\"enabled\":true,\"files\":[{\"name\":\"index.html\",\"content\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\" />\\n    <title>NetForge Web Server</title>\\n    <style>\\n      body {\\n        display: grid;\\n        place-items: center;\\n        height: 100vh;\\n        margin: 0;\\n        background: #0b1220;\\n        color: #e2e8f0;\\n        font-family: system-ui, sans-serif;\\n      }\\n      .card {\\n        padding: 40px 48px;\\n        border: 1px solid #22324d;\\n        border-radius: 16px;\\n        background: #111d33;\\n        text-align: center;\\n        box-shadow: 0 20px 60px #0008;\\n      }\\n      h1 {\\n        margin: 0 0 8px;\\n        font-size: 30px;\\n        background: linear-gradient(90deg, #22d3ee, #818cf8);\\n        -webkit-background-clip: text;\\n        color: transparent;\\n      }\\n      p {\\n        max-width: 420px;\\n        color: #94a3b8;\\n        line-height: 1.6;\\n      }\\n      .badge {\\n        display: inline-block;\\n        margin-top: 18px;\\n        padding: 6px 12px;\\n        border-radius: 99px;\\n        background: #22d3ee22;\\n        color: #67e8f9;\\n        font-size: 12px;\\n      }\\n    </style>\\n  </head>\\n  <body>\\n    <div class=\\\"card\\\">\\n      <h1>It works!</h1>\\n      <p>This page is served by the NetForge HTTP service. Edit this file in the server's Services → HTTP tab.</p>\\n      <div class=\\\"badge\\\">NetForge Studio</div>\\n    </div>\\n  </body>\\n</html>\"},{\"name\":\"about.html\",\"content\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\" />\\n    <title>About</title>\\n    <style>\\n      body {\\n        padding: 40px;\\n        background: #0b1220;\\n        color: #e2e8f0;\\n        font-family: system-ui, sans-serif;\\n      }\\n    </style>\\n  </head>\\n  <body>\\n    <h1>About this server</h1>\\n    <p>Add your own pages from the HTTP service configuration.</p>\\n  </body>\\n</html>\"}]},\"https\":{\"enabled\":false},\"dns\":{\"enabled\":true,\"records\":[]},\"dhcp\":{\"enabled\":false,\"pools\":[]},\"tftp\":{\"enabled\":true,\"files\":[{\"name\":\"router-config.txt\",\"content\":\"! NetForge startup configuration\\n!\\n\"},{\"name\":\"ios-image.bin\",\"content\":\"NetForge simulated IOS image\"}]},\"email\":{\"enabled\":true,\"domain\":\"mail.local\",\"accounts\":[]},\"ftp\":{\"enabled\":true,\"users\":[{\"user\":\"admin\",\"password\":\"admin\",\"permissions\":[\"read\",\"write\",\"delete\",\"rename\",\"list\"]}],\"files\":[{\"name\":\"readme.txt\",\"content\":\"Welcome to the NetForge FTP service.\"}]},\"ntp\":{\"enabled\":true},\"syslog\":{\"enabled\":true,\"entries\":[]},\"aaa\":{\"enabled\":false,\"clients\":[]}},\"firewallRules\":[]},\"interfaces\":[{\"name\":\"FastEthernet0/1\",\"adminUp\":true},{\"name\":\"FastEthernet0/2\",\"adminUp\":true},{\"name\":\"FastEthernet0/3\",\"adminUp\":true},{\"name\":\"FastEthernet0/4\",\"adminUp\":true},{\"name\":\"FastEthernet0/5\",\"adminUp\":true},{\"name\":\"FastEthernet0/6\",\"adminUp\":true},{\"name\":\"FastEthernet0/7\",\"adminUp\":true},{\"name\":\"FastEthernet0/8\",\"adminUp\":true},{\"name\":\"FastEthernet0/9\",\"adminUp\":true},{\"name\":\"FastEthernet0/10\",\"adminUp\":true},{\"name\":\"FastEthernet0/11\",\"adminUp\":true},{\"name\":\"FastEthernet0/12\",\"adminUp\":true},{\"name\":\"FastEthernet0/13\",\"adminUp\":true},{\"name\":\"FastEthernet0/14\",\"adminUp\":true},{\"name\":\"FastEthernet0/15\",\"adminUp\":true},{\"name\":\"FastEthernet0/16\",\"adminUp\":true},{\"name\":\"FastEthernet0/17\",\"adminUp\":true},{\"name\":\"FastEthernet0/18\",\"adminUp\":true},{\"name\":\"FastEthernet0/19\",\"adminUp\":true},{\"name\":\"FastEthernet0/20\",\"adminUp\":true},{\"name\":\"FastEthernet0/21\",\"adminUp\":true},{\"name\":\"FastEthernet0/22\",\"adminUp\":true},{\"name\":\"FastEthernet0/23\",\"adminUp\":true},{\"name\":\"FastEthernet0/24\",\"adminUp\":true},{\"name\":\"GigabitEthernet0/1\",\"adminUp\":true},{\"name\":\"GigabitEthernet0/2\",\"adminUp\":true},{\"name\":\"Console\",\"adminUp\":true}]}"
+    },
+    {
+      "id": "switch-lu4utip",
+      "kind": "switch",
+      "model": "SW-24",
+      "name": "Switch1",
+      "x": 280,
+      "y": 420,
+      "power": true,
+      "interfaces": [
+        {
+          "id": "FastEthernet0/1",
+          "name": "FastEthernet0/1",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A3D",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/2",
+          "name": "FastEthernet0/2",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A3E",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/3",
+          "name": "FastEthernet0/3",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A3F",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/4",
+          "name": "FastEthernet0/4",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A40",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/5",
+          "name": "FastEthernet0/5",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A41",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/6",
+          "name": "FastEthernet0/6",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A42",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/7",
+          "name": "FastEthernet0/7",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A43",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/8",
+          "name": "FastEthernet0/8",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A44",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/9",
+          "name": "FastEthernet0/9",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A45",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/10",
+          "name": "FastEthernet0/10",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A46",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/11",
+          "name": "FastEthernet0/11",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A47",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/12",
+          "name": "FastEthernet0/12",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A48",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/13",
+          "name": "FastEthernet0/13",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A49",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/14",
+          "name": "FastEthernet0/14",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A4A",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/15",
+          "name": "FastEthernet0/15",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A4B",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/16",
+          "name": "FastEthernet0/16",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A4C",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/17",
+          "name": "FastEthernet0/17",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A4D",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/18",
+          "name": "FastEthernet0/18",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A4E",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/19",
+          "name": "FastEthernet0/19",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A4F",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/20",
+          "name": "FastEthernet0/20",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A50",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/21",
+          "name": "FastEthernet0/21",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A51",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/22",
+          "name": "FastEthernet0/22",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A52",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/23",
+          "name": "FastEthernet0/23",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A53",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/24",
+          "name": "FastEthernet0/24",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C46.6E9A54",
+          "adminUp": true
+        },
+        {
+          "id": "GigabitEthernet0/1",
+          "name": "GigabitEthernet0/1",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C46.6E9A55",
+          "adminUp": true
+        },
+        {
+          "id": "GigabitEthernet0/2",
+          "name": "GigabitEthernet0/2",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C46.6E9A56",
+          "adminUp": true
+        },
+        {
+          "id": "Console",
+          "name": "Console",
+          "kind": "console",
+          "speed": 0,
+          "mac": "",
+          "adminUp": true
+        }
+      ],
+      "modules": [],
+      "config": {
+        "hostname": "Switch1",
+        "ipRouting": false,
+        "vlans": [
+          {
+            "id": 1,
+            "name": "default"
+          }
+        ],
+        "routes": [],
+        "rip": {
+          "enabled": false,
+          "version": 2,
+          "networks": [],
+          "passive": []
+        },
+        "ospf": {
+          "enabled": false,
+          "processId": 1,
+          "networks": [],
+          "passive": []
+        },
+        "eigrp": {
+          "enabled": false,
+          "as": 1,
+          "networks": [],
+          "passive": []
+        },
+        "dhcpPools": [],
+        "dhcpExcluded": [],
+        "acls": [],
+        "nat": {
+          "static": []
+        },
+        "vtyTransport": "all",
+        "users": [],
+        "sshKeys": false,
+        "services": {
+          "http": {
+            "enabled": true,
+            "files": [
+              {
+                "name": "index.html",
+                "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>NetForge Web Server</title>\n    <style>\n      body {\n        display: grid;\n        place-items: center;\n        height: 100vh;\n        margin: 0;\n        background: #0b1220;\n        color: #e2e8f0;\n        font-family: system-ui, sans-serif;\n      }\n      .card {\n        padding: 40px 48px;\n        border: 1px solid #22324d;\n        border-radius: 16px;\n        background: #111d33;\n        text-align: center;\n        box-shadow: 0 20px 60px #0008;\n      }\n      h1 {\n        margin: 0 0 8px;\n        font-size: 30px;\n        background: linear-gradient(90deg, #22d3ee, #818cf8);\n        -webkit-background-clip: text;\n        color: transparent;\n      }\n      p {\n        max-width: 420px;\n        color: #94a3b8;\n        line-height: 1.6;\n      }\n      .badge {\n        display: inline-block;\n        margin-top: 18px;\n        padding: 6px 12px;\n        border-radius: 99px;\n        background: #22d3ee22;\n        color: #67e8f9;\n        font-size: 12px;\n      }\n    </style>\n  </head>\n  <body>\n    <div class=\"card\">\n      <h1>It works!</h1>\n      <p>This page is served by the NetForge HTTP service. Edit this file in the server's Services → HTTP tab.</p>\n      <div class=\"badge\">NetForge Studio</div>\n    </div>\n  </body>\n</html>"
+              },
+              {
+                "name": "about.html",
+                "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>About</title>\n    <style>\n      body {\n        padding: 40px;\n        background: #0b1220;\n        color: #e2e8f0;\n        font-family: system-ui, sans-serif;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>About this server</h1>\n    <p>Add your own pages from the HTTP service configuration.</p>\n  </body>\n</html>"
+              }
+            ]
+          },
+          "https": {
+            "enabled": false
+          },
+          "dns": {
+            "enabled": true,
+            "records": []
+          },
+          "dhcp": {
+            "enabled": false,
+            "pools": []
+          },
+          "tftp": {
+            "enabled": true,
+            "files": [
+              {
+                "name": "router-config.txt",
+                "content": "! NetForge startup configuration\n!\n"
+              },
+              {
+                "name": "ios-image.bin",
+                "content": "NetForge simulated IOS image"
+              }
+            ]
+          },
+          "email": {
+            "enabled": true,
+            "domain": "mail.local",
+            "accounts": []
+          },
+          "ftp": {
+            "enabled": true,
+            "users": [
+              {
+                "user": "admin",
+                "password": "admin",
+                "permissions": [
+                  "read",
+                  "write",
+                  "delete",
+                  "rename",
+                  "list"
+                ]
+              }
+            ],
+            "files": [
+              {
+                "name": "readme.txt",
+                "content": "Welcome to the NetForge FTP service."
+              }
+            ]
+          },
+          "ntp": {
+            "enabled": true
+          },
+          "syslog": {
+            "enabled": true,
+            "entries": []
+          },
+          "aaa": {
+            "enabled": false,
+            "clients": []
+          }
+        },
+        "firewallRules": []
+      },
+      "startup": "{\"config\":{\"hostname\":\"Switch1\",\"ipRouting\":false,\"vlans\":[{\"id\":1,\"name\":\"default\"}],\"routes\":[],\"rip\":{\"enabled\":false,\"version\":2,\"networks\":[],\"passive\":[]},\"ospf\":{\"enabled\":false,\"processId\":1,\"networks\":[],\"passive\":[]},\"eigrp\":{\"enabled\":false,\"as\":1,\"networks\":[],\"passive\":[]},\"dhcpPools\":[],\"dhcpExcluded\":[],\"acls\":[],\"nat\":{\"static\":[]},\"vtyTransport\":\"all\",\"users\":[],\"sshKeys\":false,\"services\":{\"http\":{\"enabled\":true,\"files\":[{\"name\":\"index.html\",\"content\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\" />\\n    <title>NetForge Web Server</title>\\n    <style>\\n      body {\\n        display: grid;\\n        place-items: center;\\n        height: 100vh;\\n        margin: 0;\\n        background: #0b1220;\\n        color: #e2e8f0;\\n        font-family: system-ui, sans-serif;\\n      }\\n      .card {\\n        padding: 40px 48px;\\n        border: 1px solid #22324d;\\n        border-radius: 16px;\\n        background: #111d33;\\n        text-align: center;\\n        box-shadow: 0 20px 60px #0008;\\n      }\\n      h1 {\\n        margin: 0 0 8px;\\n        font-size: 30px;\\n        background: linear-gradient(90deg, #22d3ee, #818cf8);\\n        -webkit-background-clip: text;\\n        color: transparent;\\n      }\\n      p {\\n        max-width: 420px;\\n        color: #94a3b8;\\n        line-height: 1.6;\\n      }\\n      .badge {\\n        display: inline-block;\\n        margin-top: 18px;\\n        padding: 6px 12px;\\n        border-radius: 99px;\\n        background: #22d3ee22;\\n        color: #67e8f9;\\n        font-size: 12px;\\n      }\\n    </style>\\n  </head>\\n  <body>\\n    <div class=\\\"card\\\">\\n      <h1>It works!</h1>\\n      <p>This page is served by the NetForge HTTP service. Edit this file in the server's Services → HTTP tab.</p>\\n      <div class=\\\"badge\\\">NetForge Studio</div>\\n    </div>\\n  </body>\\n</html>\"},{\"name\":\"about.html\",\"content\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\" />\\n    <title>About</title>\\n    <style>\\n      body {\\n        padding: 40px;\\n        background: #0b1220;\\n        color: #e2e8f0;\\n        font-family: system-ui, sans-serif;\\n      }\\n    </style>\\n  </head>\\n  <body>\\n    <h1>About this server</h1>\\n    <p>Add your own pages from the HTTP service configuration.</p>\\n  </body>\\n</html>\"}]},\"https\":{\"enabled\":false},\"dns\":{\"enabled\":true,\"records\":[]},\"dhcp\":{\"enabled\":false,\"pools\":[]},\"tftp\":{\"enabled\":true,\"files\":[{\"name\":\"router-config.txt\",\"content\":\"! NetForge startup configuration\\n!\\n\"},{\"name\":\"ios-image.bin\",\"content\":\"NetForge simulated IOS image\"}]},\"email\":{\"enabled\":true,\"domain\":\"mail.local\",\"accounts\":[]},\"ftp\":{\"enabled\":true,\"users\":[{\"user\":\"admin\",\"password\":\"admin\",\"permissions\":[\"read\",\"write\",\"delete\",\"rename\",\"list\"]}],\"files\":[{\"name\":\"readme.txt\",\"content\":\"Welcome to the NetForge FTP service.\"}]},\"ntp\":{\"enabled\":true},\"syslog\":{\"enabled\":true,\"entries\":[]},\"aaa\":{\"enabled\":false,\"clients\":[]}},\"firewallRules\":[]},\"interfaces\":[{\"name\":\"FastEthernet0/1\",\"adminUp\":true},{\"name\":\"FastEthernet0/2\",\"adminUp\":true},{\"name\":\"FastEthernet0/3\",\"adminUp\":true},{\"name\":\"FastEthernet0/4\",\"adminUp\":true},{\"name\":\"FastEthernet0/5\",\"adminUp\":true},{\"name\":\"FastEthernet0/6\",\"adminUp\":true},{\"name\":\"FastEthernet0/7\",\"adminUp\":true},{\"name\":\"FastEthernet0/8\",\"adminUp\":true},{\"name\":\"FastEthernet0/9\",\"adminUp\":true},{\"name\":\"FastEthernet0/10\",\"adminUp\":true},{\"name\":\"FastEthernet0/11\",\"adminUp\":true},{\"name\":\"FastEthernet0/12\",\"adminUp\":true},{\"name\":\"FastEthernet0/13\",\"adminUp\":true},{\"name\":\"FastEthernet0/14\",\"adminUp\":true},{\"name\":\"FastEthernet0/15\",\"adminUp\":true},{\"name\":\"FastEthernet0/16\",\"adminUp\":true},{\"name\":\"FastEthernet0/17\",\"adminUp\":true},{\"name\":\"FastEthernet0/18\",\"adminUp\":true},{\"name\":\"FastEthernet0/19\",\"adminUp\":true},{\"name\":\"FastEthernet0/20\",\"adminUp\":true},{\"name\":\"FastEthernet0/21\",\"adminUp\":true},{\"name\":\"FastEthernet0/22\",\"adminUp\":true},{\"name\":\"FastEthernet0/23\",\"adminUp\":true},{\"name\":\"FastEthernet0/24\",\"adminUp\":true},{\"name\":\"GigabitEthernet0/1\",\"adminUp\":true},{\"name\":\"GigabitEthernet0/2\",\"adminUp\":true},{\"name\":\"Console\",\"adminUp\":true}]}"
+    },
+    {
+      "id": "switch-7gwl8ye",
+      "kind": "switch",
+      "model": "SW-24",
+      "name": "Switch2",
+      "x": 540,
+      "y": 500,
+      "power": true,
+      "interfaces": [
+        {
+          "id": "FastEthernet0/1",
+          "name": "FastEthernet0/1",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11AFF",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/2",
+          "name": "FastEthernet0/2",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B00",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/3",
+          "name": "FastEthernet0/3",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B01",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/4",
+          "name": "FastEthernet0/4",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B02",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/5",
+          "name": "FastEthernet0/5",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B03",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/6",
+          "name": "FastEthernet0/6",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B04",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/7",
+          "name": "FastEthernet0/7",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B05",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/8",
+          "name": "FastEthernet0/8",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B06",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/9",
+          "name": "FastEthernet0/9",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B07",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/10",
+          "name": "FastEthernet0/10",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B08",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/11",
+          "name": "FastEthernet0/11",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B09",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/12",
+          "name": "FastEthernet0/12",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B0A",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/13",
+          "name": "FastEthernet0/13",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B0B",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/14",
+          "name": "FastEthernet0/14",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B0C",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/15",
+          "name": "FastEthernet0/15",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B0D",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/16",
+          "name": "FastEthernet0/16",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B0E",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/17",
+          "name": "FastEthernet0/17",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B0F",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/18",
+          "name": "FastEthernet0/18",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B10",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/19",
+          "name": "FastEthernet0/19",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B11",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/20",
+          "name": "FastEthernet0/20",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B12",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/21",
+          "name": "FastEthernet0/21",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B13",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/22",
+          "name": "FastEthernet0/22",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B14",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/23",
+          "name": "FastEthernet0/23",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B15",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/24",
+          "name": "FastEthernet0/24",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C4B.F11B16",
+          "adminUp": true
+        },
+        {
+          "id": "GigabitEthernet0/1",
+          "name": "GigabitEthernet0/1",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C4B.F11B17",
+          "adminUp": true
+        },
+        {
+          "id": "GigabitEthernet0/2",
+          "name": "GigabitEthernet0/2",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C4B.F11B18",
+          "adminUp": true
+        },
+        {
+          "id": "Console",
+          "name": "Console",
+          "kind": "console",
+          "speed": 0,
+          "mac": "",
+          "adminUp": true
+        }
+      ],
+      "modules": [],
+      "config": {
+        "hostname": "Switch2",
+        "ipRouting": false,
+        "vlans": [
+          {
+            "id": 1,
+            "name": "default"
+          }
+        ],
+        "routes": [],
+        "rip": {
+          "enabled": false,
+          "version": 2,
+          "networks": [],
+          "passive": []
+        },
+        "ospf": {
+          "enabled": false,
+          "processId": 1,
+          "networks": [],
+          "passive": []
+        },
+        "eigrp": {
+          "enabled": false,
+          "as": 1,
+          "networks": [],
+          "passive": []
+        },
+        "dhcpPools": [],
+        "dhcpExcluded": [],
+        "acls": [],
+        "nat": {
+          "static": []
+        },
+        "vtyTransport": "all",
+        "users": [],
+        "sshKeys": false,
+        "services": {
+          "http": {
+            "enabled": true,
+            "files": [
+              {
+                "name": "index.html",
+                "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>NetForge Web Server</title>\n    <style>\n      body {\n        display: grid;\n        place-items: center;\n        height: 100vh;\n        margin: 0;\n        background: #0b1220;\n        color: #e2e8f0;\n        font-family: system-ui, sans-serif;\n      }\n      .card {\n        padding: 40px 48px;\n        border: 1px solid #22324d;\n        border-radius: 16px;\n        background: #111d33;\n        text-align: center;\n        box-shadow: 0 20px 60px #0008;\n      }\n      h1 {\n        margin: 0 0 8px;\n        font-size: 30px;\n        background: linear-gradient(90deg, #22d3ee, #818cf8);\n        -webkit-background-clip: text;\n        color: transparent;\n      }\n      p {\n        max-width: 420px;\n        color: #94a3b8;\n        line-height: 1.6;\n      }\n      .badge {\n        display: inline-block;\n        margin-top: 18px;\n        padding: 6px 12px;\n        border-radius: 99px;\n        background: #22d3ee22;\n        color: #67e8f9;\n        font-size: 12px;\n      }\n    </style>\n  </head>\n  <body>\n    <div class=\"card\">\n      <h1>It works!</h1>\n      <p>This page is served by the NetForge HTTP service. Edit this file in the server's Services → HTTP tab.</p>\n      <div class=\"badge\">NetForge Studio</div>\n    </div>\n  </body>\n</html>"
+              },
+              {
+                "name": "about.html",
+                "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>About</title>\n    <style>\n      body {\n        padding: 40px;\n        background: #0b1220;\n        color: #e2e8f0;\n        font-family: system-ui, sans-serif;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>About this server</h1>\n    <p>Add your own pages from the HTTP service configuration.</p>\n  </body>\n</html>"
+              }
+            ]
+          },
+          "https": {
+            "enabled": false
+          },
+          "dns": {
+            "enabled": true,
+            "records": []
+          },
+          "dhcp": {
+            "enabled": false,
+            "pools": []
+          },
+          "tftp": {
+            "enabled": true,
+            "files": [
+              {
+                "name": "router-config.txt",
+                "content": "! NetForge startup configuration\n!\n"
+              },
+              {
+                "name": "ios-image.bin",
+                "content": "NetForge simulated IOS image"
+              }
+            ]
+          },
+          "email": {
+            "enabled": true,
+            "domain": "mail.local",
+            "accounts": []
+          },
+          "ftp": {
+            "enabled": true,
+            "users": [
+              {
+                "user": "admin",
+                "password": "admin",
+                "permissions": [
+                  "read",
+                  "write",
+                  "delete",
+                  "rename",
+                  "list"
+                ]
+              }
+            ],
+            "files": [
+              {
+                "name": "readme.txt",
+                "content": "Welcome to the NetForge FTP service."
+              }
+            ]
+          },
+          "ntp": {
+            "enabled": true
+          },
+          "syslog": {
+            "enabled": true,
+            "entries": []
+          },
+          "aaa": {
+            "enabled": false,
+            "clients": []
+          }
+        },
+        "firewallRules": []
+      },
+      "startup": "{\"config\":{\"hostname\":\"Switch2\",\"ipRouting\":false,\"vlans\":[{\"id\":1,\"name\":\"default\"}],\"routes\":[],\"rip\":{\"enabled\":false,\"version\":2,\"networks\":[],\"passive\":[]},\"ospf\":{\"enabled\":false,\"processId\":1,\"networks\":[],\"passive\":[]},\"eigrp\":{\"enabled\":false,\"as\":1,\"networks\":[],\"passive\":[]},\"dhcpPools\":[],\"dhcpExcluded\":[],\"acls\":[],\"nat\":{\"static\":[]},\"vtyTransport\":\"all\",\"users\":[],\"sshKeys\":false,\"services\":{\"http\":{\"enabled\":true,\"files\":[{\"name\":\"index.html\",\"content\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\" />\\n    <title>NetForge Web Server</title>\\n    <style>\\n      body {\\n        display: grid;\\n        place-items: center;\\n        height: 100vh;\\n        margin: 0;\\n        background: #0b1220;\\n        color: #e2e8f0;\\n        font-family: system-ui, sans-serif;\\n      }\\n      .card {\\n        padding: 40px 48px;\\n        border: 1px solid #22324d;\\n        border-radius: 16px;\\n        background: #111d33;\\n        text-align: center;\\n        box-shadow: 0 20px 60px #0008;\\n      }\\n      h1 {\\n        margin: 0 0 8px;\\n        font-size: 30px;\\n        background: linear-gradient(90deg, #22d3ee, #818cf8);\\n        -webkit-background-clip: text;\\n        color: transparent;\\n      }\\n      p {\\n        max-width: 420px;\\n        color: #94a3b8;\\n        line-height: 1.6;\\n      }\\n      .badge {\\n        display: inline-block;\\n        margin-top: 18px;\\n        padding: 6px 12px;\\n        border-radius: 99px;\\n        background: #22d3ee22;\\n        color: #67e8f9;\\n        font-size: 12px;\\n      }\\n    </style>\\n  </head>\\n  <body>\\n    <div class=\\\"card\\\">\\n      <h1>It works!</h1>\\n      <p>This page is served by the NetForge HTTP service. Edit this file in the server's Services → HTTP tab.</p>\\n      <div class=\\\"badge\\\">NetForge Studio</div>\\n    </div>\\n  </body>\\n</html>\"},{\"name\":\"about.html\",\"content\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\" />\\n    <title>About</title>\\n    <style>\\n      body {\\n        padding: 40px;\\n        background: #0b1220;\\n        color: #e2e8f0;\\n        font-family: system-ui, sans-serif;\\n      }\\n    </style>\\n  </head>\\n  <body>\\n    <h1>About this server</h1>\\n    <p>Add your own pages from the HTTP service configuration.</p>\\n  </body>\\n</html>\"}]},\"https\":{\"enabled\":false},\"dns\":{\"enabled\":true,\"records\":[]},\"dhcp\":{\"enabled\":false,\"pools\":[]},\"tftp\":{\"enabled\":true,\"files\":[{\"name\":\"router-config.txt\",\"content\":\"! NetForge startup configuration\\n!\\n\"},{\"name\":\"ios-image.bin\",\"content\":\"NetForge simulated IOS image\"}]},\"email\":{\"enabled\":true,\"domain\":\"mail.local\",\"accounts\":[]},\"ftp\":{\"enabled\":true,\"users\":[{\"user\":\"admin\",\"password\":\"admin\",\"permissions\":[\"read\",\"write\",\"delete\",\"rename\",\"list\"]}],\"files\":[{\"name\":\"readme.txt\",\"content\":\"Welcome to the NetForge FTP service.\"}]},\"ntp\":{\"enabled\":true},\"syslog\":{\"enabled\":true,\"entries\":[]},\"aaa\":{\"enabled\":false,\"clients\":[]}},\"firewallRules\":[]},\"interfaces\":[{\"name\":\"FastEthernet0/1\",\"adminUp\":true},{\"name\":\"FastEthernet0/2\",\"adminUp\":true},{\"name\":\"FastEthernet0/3\",\"adminUp\":true},{\"name\":\"FastEthernet0/4\",\"adminUp\":true},{\"name\":\"FastEthernet0/5\",\"adminUp\":true},{\"name\":\"FastEthernet0/6\",\"adminUp\":true},{\"name\":\"FastEthernet0/7\",\"adminUp\":true},{\"name\":\"FastEthernet0/8\",\"adminUp\":true},{\"name\":\"FastEthernet0/9\",\"adminUp\":true},{\"name\":\"FastEthernet0/10\",\"adminUp\":true},{\"name\":\"FastEthernet0/11\",\"adminUp\":true},{\"name\":\"FastEthernet0/12\",\"adminUp\":true},{\"name\":\"FastEthernet0/13\",\"adminUp\":true},{\"name\":\"FastEthernet0/14\",\"adminUp\":true},{\"name\":\"FastEthernet0/15\",\"adminUp\":true},{\"name\":\"FastEthernet0/16\",\"adminUp\":true},{\"name\":\"FastEthernet0/17\",\"adminUp\":true},{\"name\":\"FastEthernet0/18\",\"adminUp\":true},{\"name\":\"FastEthernet0/19\",\"adminUp\":true},{\"name\":\"FastEthernet0/20\",\"adminUp\":true},{\"name\":\"FastEthernet0/21\",\"adminUp\":true},{\"name\":\"FastEthernet0/22\",\"adminUp\":true},{\"name\":\"FastEthernet0/23\",\"adminUp\":true},{\"name\":\"FastEthernet0/24\",\"adminUp\":true},{\"name\":\"GigabitEthernet0/1\",\"adminUp\":true},{\"name\":\"GigabitEthernet0/2\",\"adminUp\":true},{\"name\":\"Console\",\"adminUp\":true}]}"
+    },
+    {
+      "id": "switch-0gns0mk",
+      "kind": "switch",
+      "model": "SW-24",
+      "name": "Switch3",
+      "x": 1000,
+      "y": 520,
+      "power": true,
+      "interfaces": [
+        {
+          "id": "FastEthernet0/1",
+          "name": "FastEthernet0/1",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CBF",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/2",
+          "name": "FastEthernet0/2",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CC0",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/3",
+          "name": "FastEthernet0/3",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CC1",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/4",
+          "name": "FastEthernet0/4",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CC2",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/5",
+          "name": "FastEthernet0/5",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CC3",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/6",
+          "name": "FastEthernet0/6",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CC4",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/7",
+          "name": "FastEthernet0/7",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CC5",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/8",
+          "name": "FastEthernet0/8",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CC6",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/9",
+          "name": "FastEthernet0/9",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CC7",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/10",
+          "name": "FastEthernet0/10",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CC8",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/11",
+          "name": "FastEthernet0/11",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CC9",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/12",
+          "name": "FastEthernet0/12",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CCA",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/13",
+          "name": "FastEthernet0/13",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CCB",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/14",
+          "name": "FastEthernet0/14",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CCC",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/15",
+          "name": "FastEthernet0/15",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CCD",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/16",
+          "name": "FastEthernet0/16",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CCE",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/17",
+          "name": "FastEthernet0/17",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CCF",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/18",
+          "name": "FastEthernet0/18",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CD0",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/19",
+          "name": "FastEthernet0/19",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CD1",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/20",
+          "name": "FastEthernet0/20",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CD2",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/21",
+          "name": "FastEthernet0/21",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CD3",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/22",
+          "name": "FastEthernet0/22",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CD4",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/23",
+          "name": "FastEthernet0/23",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CD5",
+          "adminUp": true
+        },
+        {
+          "id": "FastEthernet0/24",
+          "name": "FastEthernet0/24",
+          "kind": "ethernet",
+          "speed": 100,
+          "mac": "000C13.736CD6",
+          "adminUp": true
+        },
+        {
+          "id": "GigabitEthernet0/1",
+          "name": "GigabitEthernet0/1",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C13.736CD7",
+          "adminUp": true
+        },
+        {
+          "id": "GigabitEthernet0/2",
+          "name": "GigabitEthernet0/2",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C13.736CD8",
+          "adminUp": true
+        },
+        {
+          "id": "Console",
+          "name": "Console",
+          "kind": "console",
+          "speed": 0,
+          "mac": "",
+          "adminUp": true
+        }
+      ],
+      "modules": [],
+      "config": {
+        "hostname": "Switch3",
+        "ipRouting": false,
+        "vlans": [
+          {
+            "id": 1,
+            "name": "default"
+          }
+        ],
+        "routes": [],
+        "rip": {
+          "enabled": false,
+          "version": 2,
+          "networks": [],
+          "passive": []
+        },
+        "ospf": {
+          "enabled": false,
+          "processId": 1,
+          "networks": [],
+          "passive": []
+        },
+        "eigrp": {
+          "enabled": false,
+          "as": 1,
+          "networks": [],
+          "passive": []
+        },
+        "dhcpPools": [],
+        "dhcpExcluded": [],
+        "acls": [],
+        "nat": {
+          "static": []
+        },
+        "vtyTransport": "all",
+        "users": [],
+        "sshKeys": false,
+        "services": {
+          "http": {
+            "enabled": true,
+            "files": [
+              {
+                "name": "index.html",
+                "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>NetForge Web Server</title>\n    <style>\n      body {\n        display: grid;\n        place-items: center;\n        height: 100vh;\n        margin: 0;\n        background: #0b1220;\n        color: #e2e8f0;\n        font-family: system-ui, sans-serif;\n      }\n      .card {\n        padding: 40px 48px;\n        border: 1px solid #22324d;\n        border-radius: 16px;\n        background: #111d33;\n        text-align: center;\n        box-shadow: 0 20px 60px #0008;\n      }\n      h1 {\n        margin: 0 0 8px;\n        font-size: 30px;\n        background: linear-gradient(90deg, #22d3ee, #818cf8);\n        -webkit-background-clip: text;\n        color: transparent;\n      }\n      p {\n        max-width: 420px;\n        color: #94a3b8;\n        line-height: 1.6;\n      }\n      .badge {\n        display: inline-block;\n        margin-top: 18px;\n        padding: 6px 12px;\n        border-radius: 99px;\n        background: #22d3ee22;\n        color: #67e8f9;\n        font-size: 12px;\n      }\n    </style>\n  </head>\n  <body>\n    <div class=\"card\">\n      <h1>It works!</h1>\n      <p>This page is served by the NetForge HTTP service. Edit this file in the server's Services → HTTP tab.</p>\n      <div class=\"badge\">NetForge Studio</div>\n    </div>\n  </body>\n</html>"
+              },
+              {
+                "name": "about.html",
+                "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>About</title>\n    <style>\n      body {\n        padding: 40px;\n        background: #0b1220;\n        color: #e2e8f0;\n        font-family: system-ui, sans-serif;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>About this server</h1>\n    <p>Add your own pages from the HTTP service configuration.</p>\n  </body>\n</html>"
+              }
+            ]
+          },
+          "https": {
+            "enabled": false
+          },
+          "dns": {
+            "enabled": true,
+            "records": []
+          },
+          "dhcp": {
+            "enabled": false,
+            "pools": []
+          },
+          "tftp": {
+            "enabled": true,
+            "files": [
+              {
+                "name": "router-config.txt",
+                "content": "! NetForge startup configuration\n!\n"
+              },
+              {
+                "name": "ios-image.bin",
+                "content": "NetForge simulated IOS image"
+              }
+            ]
+          },
+          "email": {
+            "enabled": true,
+            "domain": "mail.local",
+            "accounts": []
+          },
+          "ftp": {
+            "enabled": true,
+            "users": [
+              {
+                "user": "admin",
+                "password": "admin",
+                "permissions": [
+                  "read",
+                  "write",
+                  "delete",
+                  "rename",
+                  "list"
+                ]
+              }
+            ],
+            "files": [
+              {
+                "name": "readme.txt",
+                "content": "Welcome to the NetForge FTP service."
+              }
+            ]
+          },
+          "ntp": {
+            "enabled": true
+          },
+          "syslog": {
+            "enabled": true,
+            "entries": []
+          },
+          "aaa": {
+            "enabled": false,
+            "clients": []
+          }
+        },
+        "firewallRules": []
+      },
+      "startup": "{\"config\":{\"hostname\":\"Switch3\",\"ipRouting\":false,\"vlans\":[{\"id\":1,\"name\":\"default\"}],\"routes\":[],\"rip\":{\"enabled\":false,\"version\":2,\"networks\":[],\"passive\":[]},\"ospf\":{\"enabled\":false,\"processId\":1,\"networks\":[],\"passive\":[]},\"eigrp\":{\"enabled\":false,\"as\":1,\"networks\":[],\"passive\":[]},\"dhcpPools\":[],\"dhcpExcluded\":[],\"acls\":[],\"nat\":{\"static\":[]},\"vtyTransport\":\"all\",\"users\":[],\"sshKeys\":false,\"services\":{\"http\":{\"enabled\":true,\"files\":[{\"name\":\"index.html\",\"content\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\" />\\n    <title>NetForge Web Server</title>\\n    <style>\\n      body {\\n        display: grid;\\n        place-items: center;\\n        height: 100vh;\\n        margin: 0;\\n        background: #0b1220;\\n        color: #e2e8f0;\\n        font-family: system-ui, sans-serif;\\n      }\\n      .card {\\n        padding: 40px 48px;\\n        border: 1px solid #22324d;\\n        border-radius: 16px;\\n        background: #111d33;\\n        text-align: center;\\n        box-shadow: 0 20px 60px #0008;\\n      }\\n      h1 {\\n        margin: 0 0 8px;\\n        font-size: 30px;\\n        background: linear-gradient(90deg, #22d3ee, #818cf8);\\n        -webkit-background-clip: text;\\n        color: transparent;\\n      }\\n      p {\\n        max-width: 420px;\\n        color: #94a3b8;\\n        line-height: 1.6;\\n      }\\n      .badge {\\n        display: inline-block;\\n        margin-top: 18px;\\n        padding: 6px 12px;\\n        border-radius: 99px;\\n        background: #22d3ee22;\\n        color: #67e8f9;\\n        font-size: 12px;\\n      }\\n    </style>\\n  </head>\\n  <body>\\n    <div class=\\\"card\\\">\\n      <h1>It works!</h1>\\n      <p>This page is served by the NetForge HTTP service. Edit this file in the server's Services → HTTP tab.</p>\\n      <div class=\\\"badge\\\">NetForge Studio</div>\\n    </div>\\n  </body>\\n</html>\"},{\"name\":\"about.html\",\"content\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\" />\\n    <title>About</title>\\n    <style>\\n      body {\\n        padding: 40px;\\n        background: #0b1220;\\n        color: #e2e8f0;\\n        font-family: system-ui, sans-serif;\\n      }\\n    </style>\\n  </head>\\n  <body>\\n    <h1>About this server</h1>\\n    <p>Add your own pages from the HTTP service configuration.</p>\\n  </body>\\n</html>\"}]},\"https\":{\"enabled\":false},\"dns\":{\"enabled\":true,\"records\":[]},\"dhcp\":{\"enabled\":false,\"pools\":[]},\"tftp\":{\"enabled\":true,\"files\":[{\"name\":\"router-config.txt\",\"content\":\"! NetForge startup configuration\\n!\\n\"},{\"name\":\"ios-image.bin\",\"content\":\"NetForge simulated IOS image\"}]},\"email\":{\"enabled\":true,\"domain\":\"mail.local\",\"accounts\":[]},\"ftp\":{\"enabled\":true,\"users\":[{\"user\":\"admin\",\"password\":\"admin\",\"permissions\":[\"read\",\"write\",\"delete\",\"rename\",\"list\"]}],\"files\":[{\"name\":\"readme.txt\",\"content\":\"Welcome to the NetForge FTP service.\"}]},\"ntp\":{\"enabled\":true},\"syslog\":{\"enabled\":true,\"entries\":[]},\"aaa\":{\"enabled\":false,\"clients\":[]}},\"firewallRules\":[]},\"interfaces\":[{\"name\":\"FastEthernet0/1\",\"adminUp\":true},{\"name\":\"FastEthernet0/2\",\"adminUp\":true},{\"name\":\"FastEthernet0/3\",\"adminUp\":true},{\"name\":\"FastEthernet0/4\",\"adminUp\":true},{\"name\":\"FastEthernet0/5\",\"adminUp\":true},{\"name\":\"FastEthernet0/6\",\"adminUp\":true},{\"name\":\"FastEthernet0/7\",\"adminUp\":true},{\"name\":\"FastEthernet0/8\",\"adminUp\":true},{\"name\":\"FastEthernet0/9\",\"adminUp\":true},{\"name\":\"FastEthernet0/10\",\"adminUp\":true},{\"name\":\"FastEthernet0/11\",\"adminUp\":true},{\"name\":\"FastEthernet0/12\",\"adminUp\":true},{\"name\":\"FastEthernet0/13\",\"adminUp\":true},{\"name\":\"FastEthernet0/14\",\"adminUp\":true},{\"name\":\"FastEthernet0/15\",\"adminUp\":true},{\"name\":\"FastEthernet0/16\",\"adminUp\":true},{\"name\":\"FastEthernet0/17\",\"adminUp\":true},{\"name\":\"FastEthernet0/18\",\"adminUp\":true},{\"name\":\"FastEthernet0/19\",\"adminUp\":true},{\"name\":\"FastEthernet0/20\",\"adminUp\":true},{\"name\":\"FastEthernet0/21\",\"adminUp\":true},{\"name\":\"FastEthernet0/22\",\"adminUp\":true},{\"name\":\"FastEthernet0/23\",\"adminUp\":true},{\"name\":\"FastEthernet0/24\",\"adminUp\":true},{\"name\":\"GigabitEthernet0/1\",\"adminUp\":true},{\"name\":\"GigabitEthernet0/2\",\"adminUp\":true},{\"name\":\"Console\",\"adminUp\":true}]}"
+    },
+    {
+      "id": "router-h7k2cli",
+      "kind": "router",
+      "model": "RN-300",
+      "name": "Router1",
+      "x": 284.12791189739744,
+      "y": 526.9930466943421,
+      "power": true,
+      "interfaces": [
+        {
+          "id": "GigabitEthernet0/0",
+          "name": "GigabitEthernet0/0",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C83.A45046",
+          "adminUp": true,
+          "ip": "192.168.20.2",
+          "dhcp": false,
+          "mask": "255.255.255.0"
+        },
+        {
+          "id": "GigabitEthernet0/1",
+          "name": "GigabitEthernet0/1",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C83.A45047",
+          "adminUp": true,
+          "ip": "192.168.30.1",
+          "dhcp": false,
+          "mask": "255.255.255.0"
+        },
+        {
+          "id": "GigabitEthernet0/2",
+          "name": "GigabitEthernet0/2",
+          "kind": "ethernet",
+          "speed": 1000,
+          "mac": "000C83.A45048",
+          "adminUp": true
+        },
+        {
+          "id": "Console",
+          "name": "Console",
+          "kind": "console",
+          "speed": 0,
+          "mac": "",
+          "adminUp": true
+        }
+      ],
+      "modules": [],
+      "config": {
+        "hostname": "Router1",
+        "ipRouting": true,
+        "vlans": [],
+        "routes": [
+          {
+            "network": "192.168.40.0",
+            "mask": "255.255.255.0",
+            "nextHop": "192.168.30.2"
+          },
+          {
+            "network": "192.168.10.0",
+            "mask": "255.255.255.0",
+            "nextHop": "192.168.20.1"
+          }
+        ],
+        "rip": {
+          "enabled": false,
+          "version": 2,
+          "networks": [],
+          "passive": []
+        },
+        "ospf": {
+          "enabled": false,
+          "processId": 1,
+          "networks": [],
+          "passive": []
+        },
+        "eigrp": {
+          "enabled": false,
+          "as": 1,
+          "networks": [],
+          "passive": []
+        },
+        "dhcpPools": [],
+        "dhcpExcluded": [],
+        "acls": [],
+        "nat": {
+          "static": []
+        },
+        "vtyTransport": "all",
+        "users": [],
+        "sshKeys": false,
+        "services": {
+          "http": {
+            "enabled": true,
+            "files": [
+              {
+                "name": "index.html",
+                "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>NetForge Web Server</title>\n    <style>\n      body {\n        display: grid;\n        place-items: center;\n        height: 100vh;\n        margin: 0;\n        background: #0b1220;\n        color: #e2e8f0;\n        font-family: system-ui, sans-serif;\n      }\n      .card {\n        padding: 40px 48px;\n        border: 1px solid #22324d;\n        border-radius: 16px;\n        background: #111d33;\n        text-align: center;\n        box-shadow: 0 20px 60px #0008;\n      }\n      h1 {\n        margin: 0 0 8px;\n        font-size: 30px;\n        background: linear-gradient(90deg, #22d3ee, #818cf8);\n        -webkit-background-clip: text;\n        color: transparent;\n      }\n      p {\n        max-width: 420px;\n        color: #94a3b8;\n        line-height: 1.6;\n      }\n      .badge {\n        display: inline-block;\n        margin-top: 18px;\n        padding: 6px 12px;\n        border-radius: 99px;\n        background: #22d3ee22;\n        color: #67e8f9;\n        font-size: 12px;\n      }\n    </style>\n  </head>\n  <body>\n    <div class=\"card\">\n      <h1>It works!</h1>\n      <p>This page is served by the NetForge HTTP service. Edit this file in the server's Services → HTTP tab.</p>\n      <div class=\"badge\">NetForge Studio</div>\n    </div>\n  </body>\n</html>"
+              },
+              {
+                "name": "about.html",
+                "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>About</title>\n    <style>\n      body {\n        padding: 40px;\n        background: #0b1220;\n        color: #e2e8f0;\n        font-family: system-ui, sans-serif;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>About this server</h1>\n    <p>Add your own pages from the HTTP service configuration.</p>\n  </body>\n</html>"
+              }
+            ]
+          },
+          "https": {
+            "enabled": false
+          },
+          "dns": {
+            "enabled": true,
+            "records": []
+          },
+          "dhcp": {
+            "enabled": false,
+            "pools": []
+          },
+          "tftp": {
+            "enabled": true,
+            "files": [
+              {
+                "name": "router-config.txt",
+                "content": "! NetForge startup configuration\n!\n"
+              },
+              {
+                "name": "ios-image.bin",
+                "content": "NetForge simulated IOS image"
+              }
+            ]
+          },
+          "email": {
+            "enabled": true,
+            "domain": "mail.local",
+            "accounts": []
+          },
+          "ftp": {
+            "enabled": true,
+            "users": [
+              {
+                "user": "admin",
+                "password": "admin",
+                "permissions": [
+                  "read",
+                  "write",
+                  "delete",
+                  "rename",
+                  "list"
+                ]
+              }
+            ],
+            "files": [
+              {
+                "name": "readme.txt",
+                "content": "Welcome to the NetForge FTP service."
+              }
+            ]
+          },
+          "ntp": {
+            "enabled": true
+          },
+          "syslog": {
+            "enabled": true,
+            "entries": []
+          },
+          "aaa": {
+            "enabled": false,
+            "clients": []
+          }
+        },
+        "firewallRules": []
+      },
+      "startup": "{\"config\":{\"hostname\":\"Router1\",\"ipRouting\":true,\"vlans\":[],\"routes\":[],\"rip\":{\"enabled\":false,\"version\":2,\"networks\":[],\"passive\":[]},\"ospf\":{\"enabled\":false,\"processId\":1,\"networks\":[],\"passive\":[]},\"eigrp\":{\"enabled\":false,\"as\":1,\"networks\":[],\"passive\":[]},\"dhcpPools\":[],\"dhcpExcluded\":[],\"acls\":[],\"nat\":{\"static\":[]},\"vtyTransport\":\"all\",\"users\":[],\"sshKeys\":false,\"services\":{\"http\":{\"enabled\":true,\"files\":[{\"name\":\"index.html\",\"content\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\" />\\n    <title>NetForge Web Server</title>\\n    <style>\\n      body {\\n        display: grid;\\n        place-items: center;\\n        height: 100vh;\\n        margin: 0;\\n        background: #0b1220;\\n        color: #e2e8f0;\\n        font-family: system-ui, sans-serif;\\n      }\\n      .card {\\n        padding: 40px 48px;\\n        border: 1px solid #22324d;\\n        border-radius: 16px;\\n        background: #111d33;\\n        text-align: center;\\n        box-shadow: 0 20px 60px #0008;\\n      }\\n      h1 {\\n        margin: 0 0 8px;\\n        font-size: 30px;\\n        background: linear-gradient(90deg, #22d3ee, #818cf8);\\n        -webkit-background-clip: text;\\n        color: transparent;\\n      }\\n      p {\\n        max-width: 420px;\\n        color: #94a3b8;\\n        line-height: 1.6;\\n      }\\n      .badge {\\n        display: inline-block;\\n        margin-top: 18px;\\n        padding: 6px 12px;\\n        border-radius: 99px;\\n        background: #22d3ee22;\\n        color: #67e8f9;\\n        font-size: 12px;\\n      }\\n    </style>\\n  </head>\\n  <body>\\n    <div class=\\\"card\\\">\\n      <h1>It works!</h1>\\n      <p>This page is served by the NetForge HTTP service. Edit this file in the server's Services → HTTP tab.</p>\\n      <div class=\\\"badge\\\">NetForge Studio</div>\\n    </div>\\n  </body>\\n</html>\"},{\"name\":\"about.html\",\"content\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\" />\\n    <title>About</title>\\n    <style>\\n      body {\\n        padding: 40px;\\n        background: #0b1220;\\n        color: #e2e8f0;\\n        font-family: system-ui, sans-serif;\\n      }\\n    </style>\\n  </head>\\n  <body>\\n    <h1>About this server</h1>\\n    <p>Add your own pages from the HTTP service configuration.</p>\\n  </body>\\n</html>\"}]},\"https\":{\"enabled\":false},\"dns\":{\"enabled\":true,\"records\":[]},\"dhcp\":{\"enabled\":false,\"pools\":[]},\"tftp\":{\"enabled\":true,\"files\":[{\"name\":\"router-config.txt\",\"content\":\"! NetForge startup configuration\\n!\\n\"},{\"name\":\"ios-image.bin\",\"content\":\"NetForge simulated IOS image\"}]},\"email\":{\"enabled\":true,\"domain\":\"mail.local\",\"accounts\":[]},\"ftp\":{\"enabled\":true,\"users\":[{\"user\":\"admin\",\"password\":\"admin\",\"permissions\":[\"read\",\"write\",\"delete\",\"rename\",\"list\"]}],\"files\":[{\"name\":\"readme.txt\",\"content\":\"Welcome to the NetForge FTP service.\"}]},\"ntp\":{\"enabled\":true},\"syslog\":{\"enabled\":true,\"entries\":[]},\"aaa\":{\"enabled\":false,\"clients\":[]}},\"firewallRules\":[]},\"interfaces\":[{\"name\":\"GigabitEthernet0/0\",\"adminUp\":true},{\"name\":\"GigabitEthernet0/1\",\"adminUp\":true},{\"name\":\"GigabitEthernet0/2\",\"adminUp\":true},{\"name\":\"Console\",\"adminUp\":true}]}"
+    }
+  ],
+  "links": [
+    {
+      "id": "link-hfze68i",
+      "type": "straight",
+      "a": {
+        "deviceId": "pc-igr2xbm",
+        "ifaceId": "Ethernet0"
+      },
+      "b": {
+        "deviceId": "switch-xf8oqgl",
+        "ifaceId": "FastEthernet0/1"
+      },
+      "lengthM": 3
+    },
+    {
+      "id": "link-787us4r",
+      "type": "straight",
+      "a": {
+        "deviceId": "switch-xf8oqgl",
+        "ifaceId": "FastEthernet0/2"
+      },
+      "b": {
+        "deviceId": "router-uylx5w8",
+        "ifaceId": "GigabitEthernet0/0"
+      },
+      "lengthM": 3
+    },
+    {
+      "id": "link-0dn5y75",
+      "type": "straight",
+      "a": {
+        "deviceId": "switch-7gwl8ye",
+        "ifaceId": "FastEthernet0/2"
+      },
+      "b": {
+        "deviceId": "router-qqeie6t",
+        "ifaceId": "GigabitEthernet0/0"
+      },
+      "lengthM": 3
+    },
+    {
+      "id": "link-3vwfgl1",
+      "type": "straight",
+      "a": {
+        "deviceId": "router-qqeie6t",
+        "ifaceId": "GigabitEthernet0/1"
+      },
+      "b": {
+        "deviceId": "switch-0gns0mk",
+        "ifaceId": "FastEthernet0/1"
+      },
+      "lengthM": 3
+    },
+    {
+      "id": "link-mawqca1",
+      "type": "straight",
+      "a": {
+        "deviceId": "switch-0gns0mk",
+        "ifaceId": "FastEthernet0/2"
+      },
+      "b": {
+        "deviceId": "pc-y97qbt8",
+        "ifaceId": "Ethernet0"
+      },
+      "lengthM": 3
+    },
+    {
+      "id": "link-o9cx6c5",
+      "type": "straight",
+      "a": {
+        "deviceId": "router-uylx5w8",
+        "ifaceId": "GigabitEthernet0/1"
+      },
+      "b": {
+        "deviceId": "switch-lu4utip",
+        "ifaceId": "FastEthernet0/1"
+      },
+      "lengthM": 3
+    },
+    {
+      "id": "link-v510neq",
+      "type": "straight",
+      "a": {
+        "deviceId": "switch-lu4utip",
+        "ifaceId": "FastEthernet0/2"
+      },
+      "b": {
+        "deviceId": "router-h7k2cli",
+        "ifaceId": "GigabitEthernet0/0"
+      },
+      "lengthM": 3
+    },
+    {
+      "id": "link-r8k261w",
+      "type": "straight",
+      "a": {
+        "deviceId": "router-h7k2cli",
+        "ifaceId": "GigabitEthernet0/1"
+      },
+      "b": {
+        "deviceId": "switch-7gwl8ye",
+        "ifaceId": "FastEthernet0/3"
+      },
+      "lengthM": 3
+    }
+  ],
+  "notes": [],
+  "shapes": [],
+  "scenarios": [
+    {
+      "id": "scenario-0",
+      "name": "Scenario 0",
+      "description": "",
+      "pdus": []
+    }
+  ]
+}

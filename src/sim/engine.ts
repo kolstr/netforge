@@ -638,15 +638,20 @@ export class Simulator {
       metric: 0,
     }))
     const dynamic = this.routeCache.get(deviceId) ?? []
-    const statics: RouteLookup[] = d.config.routes.map((r) => ({
-      network: r.network,
-      mask: r.mask,
-      nextHop: r.nextHop,
-      iface: r.iface,
-      type: 'static' as const,
-      ad: r.ad ?? 1,
-    }))
-    if (d.config.gateway && d.kind !== 'homerouter') {
+    // A static route with no usable next hop (neither a valid IP nor an
+    // egress interface) can never be installed, so it must not shadow a
+    // working route or silently black-hole traffic.
+    const statics: RouteLookup[] = d.config.routes
+      .filter((r) => isValidIp(r.nextHop ?? '') || (!!r.iface && !r.nextHop))
+      .map((r) => ({
+        network: r.network,
+        mask: r.mask,
+        nextHop: r.nextHop,
+        iface: r.iface,
+        type: 'static' as const,
+        ad: r.ad ?? 1,
+      }))
+    if (d.config.gateway && isValidIp(d.config.gateway) && d.kind !== 'homerouter') {
       statics.push({ network: '0.0.0.0', mask: '0.0.0.0', nextHop: d.config.gateway, type: 'default', ad: 1 })
     }
     if (d.kind === 'homerouter') {
