@@ -1406,13 +1406,41 @@ export class Simulator {
     this.routeFromSource(device, packet, ep, request.srcIp ?? '', request.srcMac)
   }
 
+  /** True when `ip` is answered by the host itself: the loopback range or one of its own addresses. */
+  private isLocalDestination(device: Device, ip: string): boolean {
+    return isLoopbackIp(ip) || this.l3Endpoints(device).some((e) => e.ip === ip)
+  }
+
+  /**
+   * Hand a packet addressed to the host itself to its own stack instead of the wire.
+   * Returns true when the packet was consumed.
+   */
+  private deliverLocally(device: Device, packet: WirePacket, fromDeviceId?: string): boolean {
+    if (!packet.dstIp || !this.isLocalDestination(device, packet.dstIp)) return false
+    const ep = this.endpointByIp(device, packet.dstIp) ?? this.preferredEndpoint(device)
+    if (!ep) return false
+    packet.dstMac = this.endpointMac(device, ep)
+    this.logPacketAt(device.id, fromDeviceId, packet, fromDeviceId ? 'receive' : 'originate')
+    if (packet.type === 'ICMP' && packet.icmp) {
+      if (packet.icmp.type === 8) this.sendIcmp(device, packet, 0, 0, ep, packet.icmp.data)
+      else if (packet.icmp.type === 0 && packet.meta.ownerPduId) this.completePdu(packet.meta.ownerPduId as string, true)
+      else this.completeApp(packet, true)
+      return true
+    }
+    if (packet.type === 'TCP' || packet.type === 'UDP' || packet.type === 'DNS') this.handleTransport(device, packet, ep)
+    return true
+  }
+
+  /** The device that answers `ip` for `clientId`: the client itself for loopback or its own addresses. */
+  private ownerDeviceFor(clientId: string, ip: string): Device | undefined {
+    const client = this.devices.get(clientId)
+    if (client && this.isLocalDestination(client, ip)) return client
+    return this.devices.get(this.findDeviceByIp(ip) ?? '')
+  }
+
   private routeFromSource(device: Device, packet: WirePacket, preferredEp: L3Endpoint, dstIp: string, dstMac?: string) {
     if (!dstIp) return
-    if (this.endpointByIp(device, dstIp)) {
-      packet.dstMac = dstMac ?? this.endpointMac(device, this.endpointByIp(device, dstIp)!)
-      this.sendL3(device, packet, preferredEp, undefined, preferredEp.vlan)
-      return
-    }
+    if (this.deliverLocally(device, packet)) return
     if (preferredEp && sameSubnet(preferredEp.ip, dstIp, preferredEp.mask)) {
       const arp = this.rt(device.id).arp.find((a) => a.ip === dstIp)
       if (arp) {
@@ -2465,9 +2493,13 @@ export class Simulator {
   }
 
   private originateL3(device: Device, packet: WirePacket, ep: L3Endpoint) {
-    const route = this.routeLookup(device.id, packet.dstIp ?? '')
     if (!packet.srcIp) packet.srcIp = ep.ip
     if (!packet.dstIp) return
+    if (this.deliverLocally(device, packet)) {
+      this.bump()
+      return
+    }
+    const route = this.routeLookup(device.id, packet.dstIp)
     this.logPacketAt(device.id, undefined, packet, 'originate')
     const targetEp = route ? this.egressForRoute(device, route, packet.dstIp) : sameSubnet(ep.ip, packet.dstIp, ep.mask) ? ep : undefined
     if (!targetEp) {
@@ -2647,7 +2679,7 @@ export class Simulator {
     const resolved = await this.resolveName(clientId, host)
     if (!resolved.ok || !resolved.ip) return { ...toOutcome, error: resolved.error ?? `Could not resolve ${host}` }
     if (protocol === 'https') {
-      const server = this.devices.get(this.findDeviceByIp(resolved.ip) ?? '')
+      const server = this.ownerDeviceFor(clientId, resolved.ip)
       if (!server || !server.config.services.https.enabled) {
         return { ...toOutcome, error: `Connection to ${host}:443 refused — HTTPS is disabled`, targetIp: resolved.ip, host, path }
       }

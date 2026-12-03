@@ -175,6 +175,43 @@ describe('network engine', () => {
     expect(s.traceRoute(pc.id, '10.0.0.10').complete).toBe(false)
   })
 
+  it('lets a server resolve names and browse through its own DNS and web services', async () => {
+    const s = new Simulator()
+    s.dispose()
+    sims.push(s)
+    s.setMode('simulation')
+    const sw = s.addDevice('switch', 400, 200)
+    const server = s.addDevice('server', 300, 420)
+    const eth = server.interfaces.find((i) => i.name === 'Ethernet0')!
+    eth.ip = '10.0.0.10'
+    eth.mask = '255.255.255.0'
+    server.config.dnsServer = '10.0.0.10'
+    server.config.services.dns.records = [{ name: 'www.self.lab', type: 'A', value: '10.0.0.10' }]
+    expect('error' in s.addLink({ deviceId: sw.id, ifaceId: 'FastEthernet0/1' }, { deviceId: server.id, ifaceId: 'Ethernet0' }, 'straight')).toBe(false)
+    s.recompute()
+
+    expect(await s.resolveName(server.id, 'www.self.lab')).toMatchObject({ ok: true, ip: '10.0.0.10' })
+    expect((await s.webRequest(server.id, 'http://10.0.0.10/')).ok).toBe(true)
+    expect((await s.webRequest(server.id, 'http://localhost/')).ok).toBe(true)
+    expect((await s.webRequest(server.id, 'http://127.0.0.1/')).ok).toBe(true)
+    expect((await s.webRequest(server.id, 'http://www.self.lab/')).ok).toBe(true)
+  })
+
+  it('lets a server use a loopback DNS server address', async () => {
+    const s = new Simulator()
+    s.dispose()
+    sims.push(s)
+    s.setMode('simulation')
+    const server = s.addDevice('server', 300, 420)
+    const eth = server.interfaces.find((i) => i.name === 'Ethernet0')!
+    eth.ip = '10.0.0.10'
+    eth.mask = '255.255.255.0'
+    server.config.dnsServer = '127.0.0.1'
+    server.config.services.dns.records = [{ name: 'www.self.lab', type: 'A', value: '10.0.0.10' }]
+
+    expect(await s.resolveName(server.id, 'www.self.lab')).toMatchObject({ ok: true, ip: '10.0.0.10' })
+  })
+
   it('serves HTTP over TCP with DNS resolution', async () => {
     const { s, pc } = lab()
     for (let i = 0; i < 60; i++) s.step()

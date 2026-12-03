@@ -69,7 +69,7 @@ Double-click a device to open its window:
 - **Config** — hostname, interface addressing, VLANs, gateway, DNS, routing, NAT, ACLs, DHCP pools and services in forms.
 - **CLI** — an IOS-style modal CLI with `enable`, `configure terminal`, interface/line/router modes, abbreviations, `?` context help, tab completion and common `show`/`debug` commands. Command history is kept per device, so the up/down arrows recall earlier commands after the window is closed.
 - **Desktop** — IP configuration, command prompt, web browser, email, FTP, wireless client, traffic generator and terminal. The command prompt keeps its per-device history across sessions and can ping the loopback address (`127.0.0.1` / `localhost`).
-- **Services** — HTTP/HTTPS pages, DNS records, DHCP, TFTP, email accounts, FTP files, NTP and syslog.
+- **Services** — HTTP/HTTPS pages, DNS records, DHCP, TFTP, email accounts, FTP files, NTP and syslog. A device reaches the services it hosts through its own address, `localhost` or `127.0.0.1` (so a server can resolve names against its own DNS and browse its own site).
 - **Attributes** — device metadata and runtime information.
 
 Supported CLI areas include interface configuration, VLAN and trunk configuration, SVI creation, static routes, RIP, OSPF, EIGRP, DHCP pools, NAT, ACLs, line/VTY settings, SSH, and verification commands (`show ip interface brief`, `show ip route`, `show vlan brief`, `show spanning-tree`, `show running-config`, etc.).
